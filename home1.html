@@ -137,39 +137,56 @@
 
         @media (max-width: 600px) {
 
-            .scene {
-                perspective: 800px;
-                perspective-origin: 50% 50%;
-            }
-
-            /* Sam Ullman */
+            /* Keep name in foreground */
 
             .one {
-                --x: -90px;
+                --x: -50px;
+
+                transform:
+                    translate(-50%, -50%)
+                    translate3d(var(--x), var(--y), var(--z))
+                    scale(0.5);
             }
 
-            /* Personal */
+            .one h2 {
+                font-size: 30px;
+            }
+
+
+            /* Background sections */
 
             .two {
-                --x: 90px;
-            }
+                --x: 60px;
 
-            /* Research */
+                transform:
+                    translate(-50%, 0%)
+                    translate3d(var(--x), var(--y), var(--z))
+                    scale(0.5);
+            }
 
             .three {
-                --x: 180px;
-            }
+                --x: 190px;
 
-            /* Miscellaneous */
+                transform:
+                    translate(-50%, 0%)
+                    translate3d(var(--x), var(--y), var(--z))
+                    scale(0.5);
+            }
 
             .four {
-                --x: 270px;
+                --x: 320px;
+
+                transform:
+                    translate(-50%, 0%)
+                    translate3d(var(--x), var(--y), var(--z))
+                    scale(0.5);
             }
+
 
             /* Block diagram */
 
             .block-diagram {
-                width: 700px;
+                width: 135vw;
             }
 
         }
