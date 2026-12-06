@@ -26,9 +26,9 @@
             position: fixed;
             inset: 0;
             perspective: 800px;
+            perspective-origin: 50% 50%;
             overflow: hidden;
         }
-
 
         /* ==================================
            THE 3D WORLD
@@ -120,14 +120,9 @@
             height: auto;
             left: 50%;
             top: 85%;
-        
             transform:
                 translate(-50%, -50%)
-                translateZ(-400px)
-                perspective(800px)
-                rotateX(35deg);
-        
-            transform-origin: center center;
+                translateZ(-400px);
             pointer-events: none;
         }
 
