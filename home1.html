@@ -45,35 +45,33 @@
         /* ==================================
            INDIVIDUAL TEXT BLOCKS
            ================================== */
-        
+
         .item {
             position: absolute;
             left: 50%;
             top: 35%;
             width: 250px;
-        
+
             transform:
                 translate(-50%, 0%)
                 translate3d(var(--x), var(--y), var(--z));
         }
-        
-        /* Keep your name centered */
-        
-        .one {
-            top: 50%;
-            transform:
-                translate(-50%, -50%)
-                translate3d(var(--x), var(--y), var(--z));
-        }
+
 
         /* ==================================
            SECTION 1: SAM ULLMAN
            ================================== */
 
         .one {
-            --x: -200px;
+            top: 50%;
+
+            --x: 0px;
             --y: 0px;
             --z: 300px;
+
+            transform:
+                translate(-50%, -50%)
+                translate3d(var(--x), var(--y), var(--z));
         }
 
 
@@ -82,7 +80,7 @@
            ================================== */
 
         .two {
-            --x: 200px;
+            --x: -250px;
             --y: 0px;
             --z: -800px;
         }
@@ -93,7 +91,7 @@
            ================================== */
 
         .three {
-            --x: 400px;
+            --x: 0px;
             --y: 0px;
             --z: -800px;
         }
@@ -104,7 +102,7 @@
            ================================== */
 
         .four {
-            --x: 600px;
+            --x: 250px;
             --y: 0px;
             --z: -800px;
         }
@@ -120,9 +118,11 @@
             height: auto;
             left: 50%;
             top: 85%;
+
             transform:
                 translate(-50%, -50%)
                 translateZ(-400px);
+
             pointer-events: none;
         }
 
