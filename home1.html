@@ -1,7 +1,10 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Sam Ullman</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
 
@@ -65,6 +68,7 @@
                 translate3d(var(--x), var(--y), var(--z));
         }
 
+
         /* ==================================
            SECTION 1: SAM ULLMAN
            ================================== */
@@ -123,6 +127,65 @@
                 translate(-50%, -50%)
                 translateZ(-400px);
             pointer-events: none;
+        }
+
+
+        /* ==================================
+           MOBILE LAYOUT
+           ================================== */
+
+        @media (max-width: 600px) {
+
+            .scene {
+                perspective: 600px;
+            }
+
+            .item {
+                width: 85%;
+                text-align: center;
+                transform:
+                    translate(-50%, 0%)
+                    translate3d(0px, var(--y), var(--z));
+            }
+
+            /* Keep your name centered */
+
+            .one {
+                top: 50%;
+                --x: 0px;
+                transform:
+                    translate(-50%, -50%)
+                    translate3d(0px, var(--y), var(--z));
+            }
+
+            /* Personal */
+
+            .two {
+                --x: 0px;
+                --z: -800px;
+            }
+
+            /* Research */
+
+            .three {
+                --x: 0px;
+                --z: -1500px;
+            }
+
+            /* Miscellaneous */
+
+            .four {
+                --x: 0px;
+                --z: -2200px;
+            }
+
+            /* Block diagram */
+
+            .block-diagram {
+                width: 100vw;
+                max-width: none;
+            }
+
         }
 
     </style>
