@@ -32,6 +32,7 @@
             overflow: hidden;
         }
 
+
         /* ==================================
            THE 3D WORLD
            ================================== */
@@ -47,20 +48,20 @@
         /* ==================================
            INDIVIDUAL TEXT BLOCKS
            ================================== */
-        
+
         .item {
             position: absolute;
             left: 50%;
             top: 35%;
             width: 250px;
-        
+
             transform:
                 translate(-50%, 0%)
                 translate3d(var(--x), var(--y), var(--z));
         }
-        
+
         /* Keep your name centered */
-        
+
         .one {
             top: 50%;
             transform:
@@ -138,29 +139,33 @@
 
             .scene {
                 perspective: 600px;
+                perspective-origin: 50% 50%;
             }
 
             .item {
-                width: 85%;
+                left: 50%;
+                width: 250px;
                 text-align: center;
                 transform:
                     translate(-50%, 0%)
-                    translate3d(0px, var(--y), var(--z));
+                    translate3d(0px, 0px, var(--z));
             }
 
-            /* Keep your name centered */
+            /* Sam Ullman */
 
             .one {
-                top: 50%;
+                top: 15%;
                 --x: 0px;
+                --z: 300px;
                 transform:
                     translate(-50%, -50%)
-                    translate3d(0px, var(--y), var(--z));
+                    translate3d(0px, 0px, var(--z));
             }
 
             /* Personal */
 
             .two {
+                top: 38%;
                 --x: 0px;
                 --z: -800px;
             }
@@ -168,22 +173,25 @@
             /* Research */
 
             .three {
+                top: 61%;
                 --x: 0px;
-                --z: -1500px;
+                --z: -800px;
             }
 
             /* Miscellaneous */
 
             .four {
+                top: 84%;
                 --x: 0px;
-                --z: -2200px;
+                --z: -800px;
             }
 
             /* Block diagram */
 
             .block-diagram {
                 width: 100vw;
-                max-width: none;
+                height: auto;
+                top: 100%;
             }
 
         }
@@ -286,10 +294,14 @@
     <script>
 
         window.addEventListener("scroll", function() {
+
             let distance = window.scrollY;
-        
+
+            let speed = window.innerWidth <= 600 ? 1.2 : 1.8;
+
             document.getElementById("world").style.transform =
-                "translateZ(" + (distance * 1.8) + "px)";
+                "translateZ(" + (distance * speed) + "px)";
+
         });
 
     </script>
