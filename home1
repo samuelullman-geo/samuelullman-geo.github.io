@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sam Ullman</title>
+
+    <style>
+
+        /* ==================================
+           BASIC PAGE APPEARANCE
+           ================================== */
+
+        body {
+            margin: 0;                    /* Removes default page margins */
+            background: white;            /* Background color */
+            color: black;                  /* Default text color */
+            font-family: "Times New Roman", serif; /* Change font here */
+        }
+
+
+        /* ==================================
+           THE 3D SCENE
+           ================================== */
+
+        .scene {
+            position: fixed;       /* Keeps the 3D scene in place while scrolling */
+            inset: 0;               /* Makes scene fill the entire browser window */
+            perspective: 800px;    /* Controls the strength of 3D perspective */
+
+            /* Smaller number = stronger perspective distortion
+               Larger number = flatter, more distant perspective */
+
+            overflow: hidden;      /* Hides anything outside the scene */
+        }
+
+
+        /* ==================================
+           THE 3D WORLD
+           ================================== */
+
+        .world {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+
+            transform-style: preserve-3d;
+
+            /* Allows objects inside this container to occupy
+               different positions in 3D space */
+        }
+
+
+        /* ==================================
+           INDIVIDUAL TEXT BLOCKS
+           ================================== */
+
+        .item {
+            position: absolute;
+
+            left: 50%;       /* Starting horizontal position */
+            top: 50%;        /* Starting vertical position */
+
+            width: 250px;    /* Width of each text block */
+
+            transform:
+                translate(-50%, -50%)
+                translate3d(var(--x), var(--y), var(--z));
+
+            /* translate(-50%, -50%) centers each block
+               around its positioning point.
+
+               translate3d(X, Y, Z):
+               X = horizontal movement
+               Y = vertical movement
+               Z = movement toward or away from viewer */
+        }
+
+
+        /* ==================================
+           SECTION 1: SAM ULLMAN
+           ================================== */
+
+        .one {
+            --x: -200px;
+            --y: 0px;
+            --z: 300px;
+        }
+
+        /* ==================================
+           SECTION 2: RESEARCH
+           ================================== */
+
+        .two {
+            --x: -200px;
+            --y: 0px;
+            --z: -800px;
+        }
+
+        /* ==================================
+           SECTION 3: BOOKSHELF
+           ================================== */
+     
+        .three {
+            --x: 0px;
+            --y: 0px;
+            --z: -800px;
+        }
+
+        /* ==================================
+           SECTION 4: GUIDES
+           ================================== */
+
+        .four {
+            --x: 200px;
+            --y: 0px;
+            --z: -800px;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ==================================
+         THE 3D ENVIRONMENT
+         ================================== -->
+
+    <div class="scene">
+
+        <div class="world" id="world">
+
+
+            <!-- SECTION 1 -->
+
+            <div class="item one">
+
+                <h2>Sam Ullman</h2>
+
+                <!-- Each link points to another HTML page -->
+
+                <a href="aboutme.html">About Me</a><br>
+                <a href="cv.html">Curriculum Vitae</a><br>
+                <a href="index.html">Legacy Homepage</a>
+
+            </div>
+
+
+            <!-- SECTION 2 -->
+
+            <div class="item two">
+
+                <h2>Research</h2>
+
+                <a href="geology.html">Projects</a>
+
+            </div>
+
+
+            <!-- SECTION 3 -->
+
+            <div class="item three">
+
+                <h2>Bookshelf</h2>
+
+                <a href="books.html">Favorite Books</a>
+
+            </div>
+
+
+            <!-- SECTION 4 -->
+
+            <div class="item four">
+
+                <h2>Guides</h2>
+
+                <a href="grainsizes.html">Grain Sizes Guide</a>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <!-- ==================================
+         SCROLLING SPACE
+         ================================== -->
+
+    <!-- Increase this height to allow more scrolling.
+         Decrease it to shorten the page. -->
+
+    <div style="height: 5000px;"></div>
+
+
+    <!-- ==================================
+         SCROLLING MOVEMENT
+         ================================== -->
+
+    <script>
+
+        window.addEventListener("scroll", function() {
+
+            /* Reads how far down the visitor has scrolled */
+
+            let distance = window.scrollY;
+
+            /* Moves the entire 3D world toward the viewer */
+
+            document.getElementById("world").style.transform =
+                "translateZ(" + distance + "px)";
+
+        });
+
+    </script>
+
+</body>
+</html>
