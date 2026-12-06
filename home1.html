@@ -138,60 +138,38 @@
         @media (max-width: 600px) {
 
             .scene {
-                perspective: 600px;
+                perspective: 800px;
                 perspective-origin: 50% 50%;
-            }
-
-            .item {
-                left: 50%;
-                width: 250px;
-                text-align: center;
-                transform:
-                    translate(-50%, 0%)
-                    translate3d(0px, 0px, var(--z));
             }
 
             /* Sam Ullman */
 
             .one {
-                top: 15%;
-                --x: 0px;
-                --z: 300px;
-                transform:
-                    translate(-50%, -50%)
-                    translate3d(0px, 0px, var(--z));
+                --x: -90px;
             }
 
             /* Personal */
 
             .two {
-                top: 38%;
-                --x: 0px;
-                --z: -800px;
+                --x: 90px;
             }
 
             /* Research */
 
             .three {
-                top: 61%;
-                --x: 0px;
-                --z: -800px;
+                --x: 180px;
             }
 
             /* Miscellaneous */
 
             .four {
-                top: 84%;
-                --x: 0px;
-                --z: -800px;
+                --x: 270px;
             }
 
             /* Block diagram */
 
             .block-diagram {
-                width: 100vw;
-                height: auto;
-                top: 100%;
+                width: 700px;
             }
 
         }
@@ -294,14 +272,10 @@
     <script>
 
         window.addEventListener("scroll", function() {
-
             let distance = window.scrollY;
 
-            let speed = window.innerWidth <= 600 ? 1.2 : 1.8;
-
             document.getElementById("world").style.transform =
-                "translateZ(" + (distance * speed) + "px)";
-
+                "translateZ(" + (distance * 1.8) + "px)";
         });
 
     </script>
