@@ -63,6 +63,7 @@
            ================================== */
 
         .one {
+            top: 50%;
             --x: -200px;
             --y: 0px;
             --z: 300px;
@@ -100,6 +101,8 @@
             --y: 0px;
             --z: -800px;
         }
+
+
         /* ==================================
            BLOCK DIAGRAM
            ================================== */
@@ -217,7 +220,7 @@
 
         window.addEventListener("scroll", function() {
             let distance = window.scrollY;
-        
+
             document.getElementById("world").style.transform =
                 "translateZ(" + (distance * 1.8) + "px)";
         });
