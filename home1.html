@@ -11,10 +11,10 @@
            ================================== */
 
         body {
-            margin: 0;                    /* Removes default page margins */
-            background: white;            /* Background color */
-            color: black;                  /* Default text color */
-            font-family: "Times New Roman", serif; /* Change font here */
+            margin: 0;
+            background: white;
+            color: black;
+            font-family: "Times New Roman", serif;
         }
 
 
@@ -23,14 +23,10 @@
            ================================== */
 
         .scene {
-            position: fixed;       /* Keeps the 3D scene in place while scrolling */
-            inset: 0;               /* Makes scene fill the entire browser window */
-            perspective: 800px;    /* Controls the strength of 3D perspective */
-
-            /* Smaller number = stronger perspective distortion
-               Larger number = flatter, more distant perspective */
-
-            overflow: hidden;      /* Hides anything outside the scene */
+            position: fixed;
+            inset: 0;
+            perspective: 800px;
+            overflow: hidden;
         }
 
 
@@ -42,11 +38,7 @@
             position: absolute;
             width: 100%;
             height: 100%;
-
             transform-style: preserve-3d;
-
-            /* Allows objects inside this container to occupy
-               different positions in 3D space */
         }
 
 
@@ -56,23 +48,13 @@
 
         .item {
             position: absolute;
-
-            left: 50%;       /* Starting horizontal position */
-            top: 50%;        /* Starting vertical position */
-
-            width: 250px;    /* Width of each text block */
+            left: 50%;
+            top: 50%;
+            width: 250px;
 
             transform:
                 translate(-50%, -50%)
                 translate3d(var(--x), var(--y), var(--z));
-
-            /* translate(-50%, -50%) centers each block
-               around its positioning point.
-
-               translate3d(X, Y, Z):
-               X = horizontal movement
-               Y = vertical movement
-               Z = movement toward or away from viewer */
         }
 
 
@@ -86,8 +68,9 @@
             --z: 300px;
         }
 
+
         /* ==================================
-           SECTION 2: Personal
+           SECTION 2: PERSONAL
            ================================== */
 
         .two {
@@ -96,24 +79,46 @@
             --z: -800px;
         }
 
+
         /* ==================================
-           SECTION 3: Research
+           SECTION 3: RESEARCH
            ================================== */
-     
+
         .three {
             --x: 0px;
             --y: 0px;
             --z: -800px;
         }
 
+
         /* ==================================
-           SECTION 4: Miscellaneous
+           SECTION 4: MISCELLANEOUS
            ================================== */
-     
-        .three {
-            --x: 0px;
+
+        .four {
+            --x: 200px;
             --y: 0px;
             --z: -800px;
+        }
+
+
+        /* ==================================
+           BLOCK DIAGRAM
+           ================================== */
+
+        .block-diagram {
+            position: absolute;
+            width: 1000px;
+            height: auto;
+
+            left: 50%;
+            top: 85%;
+
+            transform:
+                translate(-50%, -50%)
+                translateZ(-800px);
+
+            pointer-events: none;
         }
 
     </style>
@@ -133,22 +138,22 @@
 
             <!-- SECTION 1 -->
 
-    <div class="item one">
+            <div class="item one">
 
-    <h2 style="margin-bottom: 2px;">
-    Sam Ullman
-    </h2>
+                <h2 style="margin-bottom: 2px;">
+                    Sam Ullman
+                </h2>
 
-    <h3 style="
-        font-weight: normal;
-        font-size: 16px;
-        margin-top: 0;
-        margin-bottom: 15px;
-    ">
-        Educational Associate in Geology, Carleton College
-    </h3>
+                <h3 style="
+                    font-weight: normal;
+                    font-size: 16px;
+                    margin-top: 0;
+                    margin-bottom: 15px;
+                ">
+                    Educational Associate in Geology, Carleton College
+                </h3>
 
-</div>
+            </div>
 
 
             <!-- SECTION 2 -->
@@ -160,6 +165,7 @@
                 <a href="aboutme.html">About Me</a><br>
                 <a href="cv.html">Curriculum Vitae</a><br>
                 <a href="index.html">Legacy Homepage</a>
+
             </div>
 
 
@@ -168,10 +174,12 @@
             <div class="item three">
 
                 <h2>Research</h2>
+
                 <a href="geology.html">Projects</a><br>
 
             </div>
-            
+
+
             <!-- SECTION 4 -->
 
             <div class="item four">
@@ -182,16 +190,24 @@
                 <a href="grainsizes.html">Grain Sizes Guide</a>
 
             </div>
+
+
+            <!-- BLOCK DIAGRAM -->
+
+            <img
+                src="images/block-diagram.png"
+                class="block-diagram"
+                alt=""
+            >
+
         </div>
+
     </div>
 
 
     <!-- ==================================
          SCROLLING SPACE
          ================================== -->
-
-    <!-- Increase this height to allow more scrolling.
-         Decrease it to shorten the page. -->
 
     <div style="height: 5000px;"></div>
 
@@ -204,11 +220,7 @@
 
         window.addEventListener("scroll", function() {
 
-            /* Reads how far down the visitor has scrolled */
-
             let distance = window.scrollY;
-
-            /* Moves the entire 3D world toward the viewer */
 
             document.getElementById("world").style.transform =
                 "translateZ(" + distance + "px)";
