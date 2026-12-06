@@ -130,7 +130,6 @@
             pointer-events: none;
         }
 
-
         /* ==================================
            MOBILE LAYOUT
            ================================== */
@@ -140,9 +139,9 @@
             /* Keep name in foreground */
 
             .one {
-                top: 55%;
+                top: 60%;
                 --x: -50px;
-            
+
                 transform:
                     translate(-50%, -50%)
                     translate3d(var(--x), var(--y), var(--z))
@@ -156,8 +155,15 @@
 
             /* Background sections */
 
+            .two,
+            .three,
+            .four {
+                top: 55%;
+                transform-origin: top center;
+            }
+
             .two {
-                --x: 60px;
+                --x: 40px;
 
                 transform:
                     translate(-50%, 0%)
@@ -166,7 +172,7 @@
             }
 
             .three {
-                --x: 190px;
+                --x: 145px;
 
                 transform:
                     translate(-50%, 0%)
@@ -175,22 +181,14 @@
             }
 
             .four {
-                --x: 320px;
+                --x: 250px;
 
                 transform:
                     translate(-50%, 0%)
                     translate3d(var(--x), var(--y), var(--z))
                     scale(0.5);
             }
-           
-            /* Align and lower background sections */
 
-            .two,
-            .three,
-            .four {
-                top: 60%;
-                transform-origin: top center;
-            }
 
             /* Block diagram */
 
