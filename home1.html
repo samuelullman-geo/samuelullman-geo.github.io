@@ -140,8 +140,9 @@
             /* Keep name in foreground */
 
             .one {
+                top: 55%;
                 --x: -50px;
-
+            
                 transform:
                     translate(-50%, -50%)
                     translate3d(var(--x), var(--y), var(--z))
@@ -181,7 +182,15 @@
                     translate3d(var(--x), var(--y), var(--z))
                     scale(0.5);
             }
+           
+            /* Align and lower background sections */
 
+            .two,
+            .three,
+            .four {
+                top: 45%;
+                transform-origin: top center;
+            }
 
             /* Block diagram */
 
