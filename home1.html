@@ -224,12 +224,10 @@
     <script>
 
         window.addEventListener("scroll", function() {
-
             let distance = window.scrollY;
-
+        
             document.getElementById("world").style.transform =
-                "translateZ(" + distance + "px)";
-
+                "translateZ(" + (distance * 1.8) + "px)";
         });
 
     </script>
