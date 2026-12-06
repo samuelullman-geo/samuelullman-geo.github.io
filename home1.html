@@ -116,17 +116,18 @@
 
         .block-diagram {
             position: absolute;
-        
             width: 1200px;
             height: auto;
-        
             left: 50%;
             top: 85%;
         
             transform:
                 translate(-50%, -50%)
-                translateZ(-400px);
+                translateZ(-400px)
+                perspective(800px)
+                rotateX(35deg);
         
+            transform-origin: center center;
             pointer-events: none;
         }
 
