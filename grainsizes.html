@@ -1,3 +1,263 @@
+
+how can we keep it as faithful to the original? I don't see the rectangle
+You're right. I changed too much of your original layout, and the border may be difficult to see against the page. Let's preserve your original tables, image widths, headings, and text. We'll simply put all three sections inside one visible rectangle.
+
+1. Add this inside your existing <head>:
+
+<style>
+.grain-container {
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 10px;
+    width: 850px;
+    max-width: 90%;
+    margin: 20px auto;
+}
+
+.grain-divider {
+    border: 0;
+    border-top: 1px solid black;
+}
+</style>
+
+2. Immediately before your Sand section, insert:
+
+<div class="grain-container">
+
+3. Keep your original Sand and Cobbles sections exactly as they are. Replace the <hr> between them with:
+
+<hr class="grain-divider">
+
+Do the same between Cobbles and Block.
+
+4. Immediately after the Block table, close the rectangle:
+
+</div>
+
+So the overall structure becomes:
+
+<div class="grain-container">
+
+    <!-- YOUR ORIGINAL SAND SECTION -->
+
+    <hr class="grain-divider">
+
+    <!-- YOUR ORIGINAL COBBLES SECTION -->
+
+    <hr class="grain-divider">
+
+    <!-- YOUR ORIGINAL BLOCK SECTION -->
+
+</div>
+
+This gives you one continuous black, rounded rectangular outline around all three entries, with horizontal dividing lines. Your existing images, headings, descriptions, and table formatting remain unchanged.
+
+One note: your Sand image is 400 pixels wide, so I've set the rectangle to 850 pixels to give it room. You can adjust that width if needed.
+
+whole thing
+Here is your complete original page, with the smallest possible changes. All three grain-size sections sit inside one rounded rectangle, with horizontal dividing lines between them. I've preserved your images, text, links, and general layout.
+
+
+The rectangle is controlled by .grain-container. Its border-radius: 20px rounds the corners, while border: 2px solid black makes the outline clearly visible. You can increase the radius to 30px if you want more pronounced curves.
+
+times new roman font
+Add face="Times New Roman" to your <body> tag:
+
+<body bgcolor="#edcba4" text="#000000"
+      link="#0000EE" vlink="#551A8B"
+      style="font-family: 'Times New Roman', Times, serif;">
+
+That will make the whole page use Times New Roman, including headings, paragraphs, and the grain-size tables.
+
+whole thing
+Here is the complete page with Times New Roman applied throughout, keeping the rounded rectangle and your original layout.
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sam Ullman - Grain Sizes</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .grain-container {
+            border: 2px solid black;
+            border-radius: 20px;
+            padding: 10px;
+            width: 850px;
+            max-width: 90%;
+            margin: 20px auto;
+        }
+
+        .grain-divider {
+            border: 0;
+            border-top: 1px solid black;
+        }
+    </style>
+</head>
+
+<body bgcolor="#edcba4" text="#000000"
+      link="#0000EE" vlink="#551A8B">
+
+<h1>Grain Sizes Guide</h1>
+
+<p>
+    I am compiling information about grain sizes that I believe will be of use to geologists.
+    <a href="index.html">Take me back.</a>
+</p>
+
+<hr style="border: 0.5px solid black;">
+
+<h2>The Different Sizes</h2>
+
+<ul>
+    <li><a href="#Sand">Sand</a></li>
+    <li><a href="#Cobbles">Cobbles</a></li>
+    <li><a href="#Block">Block</a></li>
+</ul>
+
+<table cellpadding="8" cellspacing="0">
+<tr>
+    <td valign="top" width="130">
+        <img src="images/website-under-construction.webp"
+             width="100"
+             alt="Construction">
+    </td>
+
+    <td valign="top">
+        <b>This guide is under construction.</b>
+        <p>
+            <i>Please check back soon!</i>
+        </p>
+    </td>
+</tr>
+</table>
+
+<hr style="border: 0.5px solid black;">
+
+<div class="grain-container">
+
+<a name="Sand"></a>
+<h2>Sand</h2>
+
+<table cellpadding="8" cellspacing="0">
+<tr>
+    <td valign="top" width="130">
+        <img src="images/DSC_0499.jpg"
+             width="400"
+             alt="Sand">
+    </td>
+
+    <td valign="top">
+        <b>Size Range:</b>
+        <font size="2">0.0625 mm - 2.0 mm</font>
+
+        <p>
+            <i>Sand description goes here.</i>
+        </p>
+    </td>
+</tr>
+</table>
+
+<hr class="grain-divider">
+
+<a name="Cobbles"></a>
+<h2>Cobbles</h2>
+
+<table cellpadding="8" cellspacing="0">
+<tr>
+    <td valign="top" width="130">
+        <img src="images/DSC_0501.jpg"
+             width="400"
+             alt="Cobbles">
+    </td>
+
+    <td valign="top">
+        <b>Size Range:</b>
+        <font size="2">64 mm - 256 mm</font>
+
+        <p>
+            <i>Cobbles description goes here.</i>
+        </p>
+    </td>
+</tr>
+</table>
+
+<hr class="grain-divider">
+
+<a name="Block"></a>
+<h2>Block</h2>
+
+<table cellpadding="8" cellspacing="0">
+<tr>
+    <td valign="top" width="130">
+        <img src="images/DSC_0514.jpg"
+             width="400"
+             alt="Block">
+    </td>
+
+    <td valign="top">
+        <b>Size Range:</b>
+        <font size="2">4.096 m - 65.5 m</font>
+
+        <p>
+            <i>Block description goes here.</i>
+        </p>
+    </td>
+</tr>
+</table>
+
+</div>
+
+<hr style="border: 1px solid black;">
+
+<p>
+    <font size="4">
+        Like what you see? Photos were shot on my Nikon D780.
+        Click the camera for more info.
+    </font>
+</p>
+
+<p>
+    <a href="d780.html">
+        <img src="images/d780.png"
+             width="80"
+             alt="Go to the page about Nikon D780">
+    </a>
+</p>
+
+<p>
+    <font size="2">
+        Last updated: December 2026
+    </font>
+</p>
+
+<a href="index.html">
+    <img src="images/Back-Trasparent-Button.jpg"
+         width="60"
+         alt="Return to homepage">
+</a>
+
+</body>
+</html>
+
+
+
+
+
+
+Web Hosting with cPanel
+
+Email, SSL and free website migration.
+
+
+
+
+
+
 <!DOCTYPE html>
 <html>
 <head>
