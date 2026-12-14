@@ -340,16 +340,17 @@
     
         window.addEventListener("scroll", function() {
     
+            if (window.scrollY > maxDistance) {
+                window.scrollTo(0, maxDistance);
+            }
+    
             let distance = Math.min(window.scrollY, maxDistance);
     
             world.style.transform =
                 "translateZ(" + (distance * 1.8) + "px)";
     
-            if (window.scrollY >= maxDistance) {
-                arrow.style.display = "none";
-            } else {
-                arrow.style.display = "block";
-            }
+            arrow.style.display =
+                distance >= maxDistance ? "none" : "block";
     
         });
     
