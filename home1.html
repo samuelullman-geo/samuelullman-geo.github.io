@@ -332,14 +332,27 @@
          ================================== -->
 
     <script>
-
+    
+        const world = document.getElementById("world");
+        const arrow = document.querySelector(".scroll-indicator");
+    
+        const maxDistance = 2200;
+    
         window.addEventListener("scroll", function() {
-            let distance = window.scrollY;
-
-            document.getElementById("world").style.transform =
+    
+            let distance = Math.min(window.scrollY, maxDistance);
+    
+            world.style.transform =
                 "translateZ(" + (distance * 1.8) + "px)";
+    
+            if (window.scrollY >= maxDistance) {
+                arrow.style.display = "none";
+            } else {
+                arrow.style.display = "block";
+            }
+    
         });
-
+    
     </script>
 
 </body>
