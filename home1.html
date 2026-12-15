@@ -332,6 +332,13 @@
          SCROLLING MOVEMENT
          ================================== -->
 
+<!-- SCROLLING SPACE -->
+
+<div style="height: 5000px;"></div>
+
+
+<!-- SCROLLING MOVEMENT -->
+
     <script>
     
         const world = document.getElementById("world");
@@ -343,29 +350,35 @@
         let velocity = 0;
         let targetPosition = 0;
     
-        const stiffness = 0.08;
-        const damping = 0.82;
+        const stiffness = 0.07;
+        const damping = 0.88;
     
         window.addEventListener("scroll", function() {
+    
+            if (window.scrollY > maxDistance) {
+                window.scrollTo(0, maxDistance);
+            }
     
             targetPosition = Math.min(window.scrollY, maxDistance);
     
             arrow.style.display =
-                window.scrollY >= maxDistance ? "none" : "block";
+                targetPosition >= maxDistance ? "none" : "block";
     
         });
     
         function animate() {
     
-            let difference = targetPosition - currentPosition;
+            const difference = targetPosition - currentPosition;
     
             velocity += difference * stiffness;
             velocity *= damping;
     
             currentPosition += velocity;
     
-            if (Math.abs(difference) < 0.01 &&
-                Math.abs(velocity) < 0.01) {
+            if (
+                Math.abs(difference) < 0.01 &&
+                Math.abs(velocity) < 0.01
+            ) {
                 currentPosition = targetPosition;
                 velocity = 0;
             }
