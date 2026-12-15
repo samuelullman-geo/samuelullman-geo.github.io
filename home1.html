@@ -326,53 +326,60 @@
 
 
 <!-- SCROLLING MOVEMENT -->
-
 <script>
 
     const world = document.getElementById("world");
     const arrow = document.querySelector(".scroll-indicator");
 
     const maxDistance = 500;
+    const maxStretch = 100;
 
     let currentPosition = 0;
-    let velocity = 0;
     let targetPosition = 0;
+    let overscroll = 0;
+    let velocity = 0;
 
     let atEnd = false;
 
+    // Normal page scrolling
     window.addEventListener("scroll", function() {
 
-        if (window.scrollY >= maxDistance) {
-            atEnd = true;
-            targetPosition = maxDistance;
-            arrow.style.display = "none";
-        } else {
-            atEnd = false;
-            targetPosition = window.scrollY;
-            arrow.style.display = "block";
-        }
+        targetPosition = Math.min(window.scrollY, maxDistance);
+
+        atEnd = window.scrollY >= maxDistance;
+
+        arrow.style.display = atEnd ? "none" : "block";
 
     });
 
-    function animate() {
+    // Capture additional scrolling at the bottom
+    window.addEventListener("wheel", function(event) {
 
-        let difference = targetPosition - currentPosition;
+        if (window.scrollY >= maxDistance && event.deltaY > 0) {
 
-        velocity += difference * 0.06;
-        velocity *= 0.85;
+            event.preventDefault();
 
-        currentPosition += velocity;
+            overscroll += event.deltaY * 0.25;
 
-        if (
-            Math.abs(difference) < 0.01 &&
-            Math.abs(velocity) < 0.01
-        ) {
-            currentPosition = targetPosition;
-            velocity = 0;
+            overscroll = Math.min(overscroll, maxStretch);
+
         }
 
+    }, { passive: false });
+
+    // Return from the elastic stretch
+    function animate() {
+
+        overscroll *= 0.88;
+
+        if (overscroll < 0.1) {
+            overscroll = 0;
+        }
+
+        let position = targetPosition + overscroll;
+
         world.style.transform =
-            "translateZ(" + (currentPosition * 1.8) + "px)";
+            "translateZ(" + (position * 1.8) + "px)";
 
         requestAnimationFrame(animate);
 
