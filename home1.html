@@ -320,18 +320,6 @@
         ↓
     </div>
 
-
-    <!-- ==================================
-         SCROLLING SPACE
-         ================================== -->
-
-    <div style="height: 5000px;"></div>
-
-
-    <!-- ==================================
-         SCROLLING MOVEMENT
-         ================================== -->
-
 <!-- SCROLLING SPACE -->
 
 <div style="height: 5000px;"></div>
@@ -339,60 +327,59 @@
 
 <!-- SCROLLING MOVEMENT -->
 
-    <script>
-    
-        const world = document.getElementById("world");
-        const arrow = document.querySelector(".scroll-indicator");
-    
-        const maxDistance = 500;
-    
-        let currentPosition = 0;
-        let velocity = 0;
-        let targetPosition = 0;
-    
-        const stiffness = 0.07;
-        const damping = 0.88;
-    
-        window.addEventListener("scroll", function() {
-    
-            if (window.scrollY > maxDistance) {
-                window.scrollTo(0, maxDistance);
-            }
-    
-            targetPosition = Math.min(window.scrollY, maxDistance);
-    
-            arrow.style.display =
-                targetPosition >= maxDistance ? "none" : "block";
-    
-        });
-    
-        function animate() {
-    
-            const difference = targetPosition - currentPosition;
-    
-            velocity += difference * stiffness;
-            velocity *= damping;
-    
-            currentPosition += velocity;
-    
-            if (
-                Math.abs(difference) < 0.01 &&
-                Math.abs(velocity) < 0.01
-            ) {
-                currentPosition = targetPosition;
-                velocity = 0;
-            }
-    
-            world.style.transform =
-                "translateZ(" + (currentPosition * 1.8) + "px)";
-    
-            requestAnimationFrame(animate);
-    
+<script>
+
+    const world = document.getElementById("world");
+    const arrow = document.querySelector(".scroll-indicator");
+
+    const maxDistance = 500;
+    const stretch = 100;
+
+    let currentPosition = 0;
+    let targetPosition = 0;
+
+    let lastScroll = 0;
+
+    window.addEventListener("scroll", function() {
+
+        let scroll = window.scrollY;
+
+        // Normal scrolling
+        if (scroll <= maxDistance) {
+            targetPosition = scroll;
         }
-    
-        animate();
-    
-    </script>
+
+        // Rubber-band resistance beyond the limit
+        else {
+            let excess = scroll - maxDistance;
+
+            targetPosition =
+                maxDistance +
+                stretch * (1 - Math.exp(-excess / stretch));
+        }
+
+        arrow.style.display =
+            scroll >= maxDistance ? "none" : "block";
+
+        lastScroll = scroll;
+
+    });
+
+    function animate() {
+
+        currentPosition +=
+            (targetPosition - currentPosition) * 0.12;
+
+        world.style.transform =
+            "translateZ(" + (currentPosition * 1.8) + "px)";
+
+        requestAnimationFrame(animate);
+
+    }
+
+    animate();
+
+</script>
 
 </body>
 </html>
