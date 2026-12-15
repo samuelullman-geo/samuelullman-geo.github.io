@@ -12,13 +12,13 @@
            BASIC PAGE APPEARANCE
            ================================== */
 
-        body {
+        html, body {
             margin: 0;
             background: white;
             color: black;
             font-family: "Times New Roman", serif;
+            overscroll-behavior: none;
         }
-
 
         /* ==================================
            THE 3D SCENE
@@ -54,7 +54,6 @@
             left: 50%;
             top: 35%;
             width: 250px;
-
             transform:
                 translate(-50%, 0%)
                 translate3d(var(--x), var(--y), var(--z));
@@ -320,74 +319,197 @@
         ↓
     </div>
 
-<!-- SCROLLING SPACE -->
 
-<div style="height: 5000px;"></div>
+    <!-- ==================================
+         SCROLLING SPACE
+         ================================== -->
+
+    <div style="height: calc(100vh + 500px);"></div>
 
 
-<!-- SCROLLING MOVEMENT -->
-<script>
+    <!-- ==================================
+         SCROLLING MOVEMENT AND ELASTICITY
+         ================================== -->
 
-    const world = document.getElementById("world");
-    const arrow = document.querySelector(".scroll-indicator");
+    <script>
 
-    const maxDistance = 500;
-    const maxStretch = 100;
+        const world = document.getElementById("world");
+        const arrow = document.querySelector(".scroll-indicator");
 
-    let currentPosition = 0;
-    let targetPosition = 0;
-    let overscroll = 0;
-    let velocity = 0;
+        const maxDistance = 500;
+        const maxStretch = 100;
 
-    let atEnd = false;
+        const sensitivity = 0.35;
+        const springDelay = 130;
+        const springStrength = 0.88;
 
-    // Normal page scrolling
-    window.addEventListener("scroll", function() {
+        let targetPosition = 0;
+        let overscroll = 0;
 
-        targetPosition = Math.min(window.scrollY, maxDistance);
+        let lastInputTime = 0;
+        let lastFrameTime = performance.now();
 
-        atEnd = window.scrollY >= maxDistance;
 
-        arrow.style.display = atEnd ? "none" : "block";
+        /* ==================================
+           NORMAL PAGE SCROLLING
+           ================================== */
 
-    });
+        window.addEventListener("scroll", function() {
 
-    // Capture additional scrolling at the bottom
-    window.addEventListener("wheel", function(event) {
+            targetPosition = Math.min(
+                window.scrollY,
+                maxDistance
+            );
 
-        if (window.scrollY >= maxDistance && event.deltaY > 0) {
+            arrow.style.display =
+                window.scrollY >= maxDistance - 1
+                    ? "none"
+                    : "block";
 
-            event.preventDefault();
+        });
 
-            overscroll += event.deltaY * 0.25;
 
-            overscroll = Math.min(overscroll, maxStretch);
+        /* ==================================
+           TRACKPAD INPUT
+           ================================== */
+
+        window.addEventListener("wheel", function(event) {
+
+            let delta = event.deltaY;
+
+            // Normalize different wheel units
+
+            if (event.deltaMode === 1) {
+                delta *= 16;
+            }
+
+            if (event.deltaMode === 2) {
+                delta *= window.innerHeight;
+            }
+
+
+            const atBottom =
+                window.scrollY >= maxDistance - 1;
+
+
+            // Scrolling farther down:
+            // directly stretch the 3D world
+
+            if (atBottom && delta > 0) {
+
+                if (event.cancelable) {
+                    event.preventDefault();
+                }
+
+                overscroll = Math.min(
+                    maxStretch,
+                    overscroll + delta * sensitivity
+                );
+
+                lastInputTime = performance.now();
+
+                return;
+            }
+
+
+            // Scrolling upward while stretched:
+            // retract the stretch in response to input
+
+            if (overscroll > 0 && delta < 0) {
+
+                if (event.cancelable) {
+                    event.preventDefault();
+                }
+
+                const previousOverscroll = overscroll;
+
+                overscroll = Math.max(
+                    0,
+                    overscroll + delta * sensitivity
+                );
+
+                lastInputTime = performance.now();
+
+
+                // If the upward movement exceeds the stretch,
+                // allow the remaining movement to scroll the page.
+
+                if (overscroll === 0) {
+
+                    const remainder =
+                        previousOverscroll + delta * sensitivity;
+
+                    if (remainder < 0) {
+
+                        const remainingScroll =
+                            remainder / sensitivity;
+
+                        window.scrollTo(
+                            0,
+                            Math.max(
+                                0,
+                                maxDistance + remainingScroll
+                            )
+                        );
+
+                    }
+                }
+
+            }
+
+        }, { passive: false });
+
+
+        /* ==================================
+           ELASTIC SPRING-BACK
+           ================================== */
+
+        function animate(now) {
+
+            const elapsed =
+                (now - lastFrameTime) / 16.67;
+
+            lastFrameTime = now;
+
+
+            // Wait until trackpad input has stopped
+            // before beginning the return animation.
+
+            if (
+                overscroll > 0 &&
+                now - lastInputTime > springDelay
+            ) {
+
+                overscroll *= Math.pow(
+                    springStrength,
+                    elapsed
+                );
+
+                if (overscroll < 0.15) {
+                    overscroll = 0;
+                }
+
+            }
+
+
+            // Combine ordinary scrolling with elastic movement.
+
+            const position =
+                targetPosition + overscroll;
+
+
+            world.style.transform =
+                "translateZ(" + (position * 1.8) + "px)";
+
+
+            requestAnimationFrame(animate);
 
         }
 
-    }, { passive: false });
 
-    // Return from the elastic stretch
-    function animate() {
+        animate(performance.now());
 
-        overscroll *= 0.88;
-
-        if (overscroll < 0.1) {
-            overscroll = 0;
-        }
-
-        let position = targetPosition + overscroll;
-
-        world.style.transform =
-            "translateZ(" + (position * 1.8) + "px)";
-
-        requestAnimationFrame(animate);
-
-    }
-
-    animate();
-
-</script>
+    </script>
 
 </body>
 </html>
