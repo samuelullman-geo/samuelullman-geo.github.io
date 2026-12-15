@@ -339,21 +339,45 @@
     
         const maxDistance = 500;
     
+        let currentPosition = 0;
+        let velocity = 0;
+        let targetPosition = 0;
+    
+        const stiffness = 0.08;
+        const damping = 0.82;
+    
         window.addEventListener("scroll", function() {
     
-            if (window.scrollY > maxDistance) {
-                window.scrollTo(0, maxDistance);
-            }
-    
-            let distance = Math.min(window.scrollY, maxDistance);
-    
-            world.style.transform =
-                "translateZ(" + (distance * 1.8) + "px)";
+            targetPosition = Math.min(window.scrollY, maxDistance);
     
             arrow.style.display =
-                distance >= maxDistance ? "none" : "block";
+                window.scrollY >= maxDistance ? "none" : "block";
     
         });
+    
+        function animate() {
+    
+            let difference = targetPosition - currentPosition;
+    
+            velocity += difference * stiffness;
+            velocity *= damping;
+    
+            currentPosition += velocity;
+    
+            if (Math.abs(difference) < 0.01 &&
+                Math.abs(velocity) < 0.01) {
+                currentPosition = targetPosition;
+                velocity = 0;
+            }
+    
+            world.style.transform =
+                "translateZ(" + (currentPosition * 1.8) + "px)";
+    
+            requestAnimationFrame(animate);
+    
+        }
+    
+        animate();
     
     </script>
 
