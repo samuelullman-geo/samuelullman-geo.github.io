@@ -333,42 +333,43 @@
     const arrow = document.querySelector(".scroll-indicator");
 
     const maxDistance = 500;
-    const stretch = 100;
 
     let currentPosition = 0;
+    let velocity = 0;
     let targetPosition = 0;
 
-    let lastScroll = 0;
+    let atEnd = false;
 
     window.addEventListener("scroll", function() {
 
-        let scroll = window.scrollY;
-
-        // Normal scrolling
-        if (scroll <= maxDistance) {
-            targetPosition = scroll;
+        if (window.scrollY >= maxDistance) {
+            atEnd = true;
+            targetPosition = maxDistance;
+            arrow.style.display = "none";
+        } else {
+            atEnd = false;
+            targetPosition = window.scrollY;
+            arrow.style.display = "block";
         }
-
-        // Rubber-band resistance beyond the limit
-        else {
-            let excess = scroll - maxDistance;
-
-            targetPosition =
-                maxDistance +
-                stretch * (1 - Math.exp(-excess / stretch));
-        }
-
-        arrow.style.display =
-            scroll >= maxDistance ? "none" : "block";
-
-        lastScroll = scroll;
 
     });
 
     function animate() {
 
-        currentPosition +=
-            (targetPosition - currentPosition) * 0.12;
+        let difference = targetPosition - currentPosition;
+
+        velocity += difference * 0.06;
+        velocity *= 0.85;
+
+        currentPosition += velocity;
+
+        if (
+            Math.abs(difference) < 0.01 &&
+            Math.abs(velocity) < 0.01
+        ) {
+            currentPosition = targetPosition;
+            velocity = 0;
+        }
 
         world.style.transform =
             "translateZ(" + (currentPosition * 1.8) + "px)";
