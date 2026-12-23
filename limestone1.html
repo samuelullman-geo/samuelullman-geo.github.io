@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Ullman</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --box-color: #ffffff;
+            --text-color: #111111;
+            --link-color: #0645ad;
+            --hover-box: #111111;
+            --hover-text: #ffffff;
+            --hover-link: #91bdff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            color: var(--text-color);
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        body.dark-mode {
+            --box-color: #111111;
+            --text-color: #ffffff;
+            --link-color: #91bdff;
+            --hover-box: #ffffff;
+            --hover-text: #111111;
+            --hover-link: #0645ad;
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: url("images/limestone-light.jpg");
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.3s ease;
+        }
+
+        body.dark-mode .background {
+            background-image: url("images/limestone-dark.jpg");
+        }
+
+        /* NAME AND TITLE */
+
+        .identity {
+            position: absolute;
+            z-index: 2;
+            top: 6.5%;
+            left: 5.3%;
+            text-align: left;
+            color: var(--text-color);
+        }
+
+        .name {
+            margin: 0;
+            font-family: "Archivo Black", sans-serif;
+            font-size: clamp(38px, 5vw, 76px);
+            line-height: 0.98;
+            font-weight: 400;
+            letter-spacing: -2.5px;
+        }
+
+        .subtitle {
+            margin-top: 13px;
+            font-size: clamp(15px, 1.3vw, 19px);
+            line-height: 1.35;
+            font-weight: 500;
+        }
+
+        /* NAVIGATION BOXES */
+
+        .navigation {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .nav-box {
+            position: absolute;
+            display: inline-block;
+            width: max-content;
+            min-width: 190px;
+            padding: 19px 23px 21px;
+            background: var(--box-color);
+            color: var(--text-color);
+            transition:
+                background 220ms ease,
+                color 220ms ease,
+                transform 300ms cubic-bezier(.2,.8,.2,1);
+            transform-origin: center;
+        }
+
+        .nav-box:hover {
+            background: var(--hover-box);
+            color: var(--hover-text);
+            z-index: 5;
+        }
+
+        .nav-box h2 {
+            margin: 0 0 13px;
+            font-family: "Archivo Black", sans-serif;
+            font-size: 25px;
+            line-height: 1;
+            font-weight: 400;
+            letter-spacing: -0.8px;
+        }
+
+        .nav-box a {
+            display: block;
+            width: fit-content;
+            margin-top: 7px;
+            color: var(--link-color);
+            font-size: 16px;
+            line-height: 1.35;
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 220ms ease;
+        }
+
+        .nav-box:hover a {
+            color: var(--hover-link);
+        }
+
+        .nav-box a:hover {
+            text-decoration-thickness: 2px;
+        }
+
+        /* INDIVIDUAL POSITIONS */
+
+        .personal {
+            left: 5.3%;
+            top: 40%;
+            transform: rotate(-1.8deg);
+        }
+
+        .personal:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.025);
+        }
+
+        .research {
+            left: 43.1%;
+            top: 45%;
+            transform: rotate(0.5deg);
+        }
+
+        .research:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.025);
+        }
+
+        .miscellaneous {
+            left: 74.2%;
+            top: 41%;
+            transform: rotate(1.7deg);
+        }
+
+        .miscellaneous:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.025);
+        }
+
+        /* LIGHT / DARK TOGGLE */
+
+        .mode-toggle {
+            position: absolute;
+            z-index: 10;
+            top: 20px;
+            right: 24px;
+            padding: 8px 12px;
+            border: 1px solid var(--text-color);
+            border-radius: 0;
+            background: var(--box-color);
+            color: var(--text-color);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 200ms ease, color 200ms ease;
+        }
+
+        .mode-toggle:hover {
+            background: var(--hover-box);
+            color: var(--hover-text);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .identity {
+                top: 7%;
+                left: 5%;
+                width: 90%;
+            }
+
+            .name {
+                font-size: 42px;
+                letter-spacing: -1.5px;
+            }
+
+            .subtitle {
+                margin-top: 9px;
+                font-size: 15px;
+            }
+
+            .navigation {
+                position: absolute;
+            }
+
+            .nav-box {
+                min-width: 0;
+                padding: 13px 15px 15px;
+            }
+
+            .nav-box h2 {
+                font-size: 20px;
+                margin-bottom: 9px;
+            }
+
+            .nav-box a {
+                font-size: 14px;
+                margin-top: 6px;
+            }
+
+            .personal {
+                left: 5%;
+                top: 34%;
+            }
+
+            .research {
+                left: 43%;
+                top: 49%;
+            }
+
+            .miscellaneous {
+                left: 60%;
+                top: 68%;
+            }
+
+            .mode-toggle {
+                top: 12px;
+                right: 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <!-- LIGHT / DARK MODE -->
+    <button
+        class="mode-toggle"
+        id="modeToggle"
+        type="button"
+        aria-label="Switch to dark mode"
+    >
+        Dark mode
+    </button>
+
+    <!-- NAME -->
+    <header class="identity">
+        <h1 class="name">Sam Ullman</h1>
+
+        <div class="subtitle">
+            Educational Associate in Geology,<br>
+            Carleton College
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation" aria-label="Main navigation">
+
+        <section class="nav-box personal">
+            <h2>Personal</h2>
+            <a href="aboutme.html">About Me</a>
+            <a href="cv.html">Curriculum Vitae</a>
+            <a href="index.html">Legacy Homepage</a>
+        </section>
+
+        <section class="nav-box research">
+            <h2>Research</h2>
+            <a href="geology.html">Projects</a>
+        </section>
+
+        <section class="nav-box miscellaneous">
+            <h2>Miscellaneous</h2>
+            <a href="aboutsite.html">About This Site</a>
+            <a href="books.html">Favorite Books</a>
+            <a href="grainsizes.html">Grain Sizes Guide</a>
+        </section>
+
+    </nav>
+
+    <script>
+        const toggle = document.getElementById("modeToggle");
+
+        toggle.addEventListener("click", function () {
+            const isDark = document.body.classList.toggle("dark-mode");
+
+            toggle.textContent = isDark ? "Light mode" : "Dark mode";
+            toggle.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
+        });
+    </script>
+
+</body>
+</html>
