@@ -1,0 +1,242 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sam Ullman</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: "Times New Roman", Times, serif;
+    }
+    body { background: white; color: black; }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -1;
+      transition: opacity 260ms ease;
+    }
+
+    .background.dark { opacity: 0; }
+
+    body.dark-mode { color: white; }
+    body.dark-mode .background.light { opacity: 0; }
+    body.dark-mode .background.dark { opacity: 1; }
+
+    .mode-toggle {
+      position: absolute;
+      top: 2.2%;
+      right: 2.5%;
+      z-index: 5;
+      display: flex;
+      font: 16px "Times New Roman", Times, serif;
+    }
+
+    .mode-toggle button {
+      border: 0;
+      padding: 4px 7px;
+      color: black;
+      background: rgba(255,255,255,.94);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    body.dark-mode .mode-toggle button {
+      color: white;
+      background: rgba(0,0,0,.94);
+    }
+
+    .mode-toggle button[aria-pressed="true"] {
+      text-decoration: underline;
+    }
+
+    .identity {
+      position: absolute;
+      top: 7.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .identity h1 {
+      display: inline-block;
+      margin: 0;
+      padding: 2px 8px;
+      color: black;
+      background: rgba(255,255,255,.94);
+      font-size: clamp(25px,3vw,42px);
+      font-weight: normal;
+    }
+
+    .identity p {
+      margin-top: 7px;
+      padding: 2px 6px;
+      display: inline-block;
+      color: black;
+      background: rgba(255,255,255,.94);
+      font-size: 15px;
+    }
+
+    body.dark-mode .identity h1,
+    body.dark-mode .identity p {
+      color: white;
+      background: rgba(0,0,0,.94);
+    }
+
+    .navigation {
+      position: absolute;
+      font-size: clamp(15px,1.45vw,20px);
+      line-height: 1.55;
+    }
+
+    .navigation section { margin-bottom: 1.35em; }
+
+    .navigation h2 {
+      display: table;
+      margin: 0 0 .32em;
+      padding: 1px 5px;
+      background: white;
+      color: black;
+      font-size: 1.05em;
+      font-weight: normal;
+    }
+
+    .navigation ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .navigation a {
+      display: inline-block;
+      padding: 0 5px;
+      color: black;
+      background: white;
+      text-decoration: none;
+    }
+
+    body.dark-mode .navigation h2,
+    body.dark-mode .navigation a {
+      color: white;
+      background: black;
+    }
+
+    .navigation a:hover {
+      text-decoration: underline;
+    }
+
+    .personal {
+      left: 5.3%;
+      top: 40%;
+      transform: rotate(-1.8deg);
+    }
+
+    .research {
+      left: 43.1%;
+      top: 45%;
+      transform: rotate(.5deg);
+    }
+
+    .misc {
+      left: 74.2%;
+      top: 41%;
+      transform: rotate(1.7deg);
+    }
+
+    @media (max-width: 700px) {
+      .navigation { font-size: 13px; }
+      .personal { left: 4%; top: 39%; }
+      .research { left: 42%; top: 47%; }
+      .misc { left: 72%; top: 39%; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="scene">
+
+  <img class="background light"
+       src="limestone-light.webp" alt="">
+
+  <img class="background dark"
+       src="limestone-dark.webp" alt="">
+
+  <div class="mode-toggle">
+    <button id="lightButton" aria-pressed="true">Light</button>
+    <button id="darkButton" aria-pressed="false">Dark</button>
+  </div>
+
+  <header class="identity">
+    <h1>Sam Ullman</h1>
+    <p>Educational Associate in Geology, Carleton College</p>
+  </header>
+
+  <nav class="navigation personal">
+    <section>
+      <h2>Personal</h2>
+      <ul>
+        <li><a href="aboutme.html">About Me</a></li>
+        <li><a href="cv.html">Curriculum Vitae</a></li>
+        <li><a href="index.html">Legacy Homepage</a></li>
+      </ul>
+    </section>
+  </nav>
+
+  <nav class="navigation research">
+    <section>
+      <h2>Research</h2>
+      <ul>
+        <li><a href="geology.html">Projects</a></li>
+      </ul>
+    </section>
+  </nav>
+
+  <nav class="navigation misc">
+    <section>
+      <h2>Miscellaneous</h2>
+      <ul>
+        <li><a href="aboutsite.html">About This Site</a></li>
+        <li><a href="books.html">Favorite Books</a></li>
+        <li><a href="grainsizes.html">Grain Sizes Guide</a></li>
+      </ul>
+    </section>
+  </nav>
+
+</main>
+
+<script>
+  const lightButton = document.getElementById('lightButton');
+  const darkButton = document.getElementById('darkButton');
+
+  function setMode(mode) {
+    const dark = mode === 'dark';
+    document.body.classList.toggle('dark-mode', dark);
+    lightButton.setAttribute('aria-pressed', String(!dark));
+    darkButton.setAttribute('aria-pressed', String(dark));
+  }
+
+  lightButton.addEventListener('click', () => setMode('light'));
+  darkButton.addEventListener('click', () => setMode('dark'));
+</script>
+
+</body>
+</html>
