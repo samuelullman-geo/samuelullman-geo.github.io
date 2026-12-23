@@ -1,369 +1,330 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sam Ullman</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Ullman</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+    --link-color: #0645ad;
+    --glass-color: rgba(255, 255, 255, 0.55);
+    --text-color: #111;
+}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      font-family: "Times New Roman", Times, serif;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      background: white;
-      color: black;
-    }
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
 
-    .scene {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      background: white;
-      isolation: isolate;
-    }
+body {
+    font-family: "Times New Roman", Times, serif;
+    color: var(--text-color);
+    background: #fff;
+}
 
-    /* Background photographs */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+}
 
-    .background {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-      transition: opacity 260ms ease;
-    }
+/* Background photographs */
 
-    .background.light {
-      opacity: 1;
-    }
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("images/limestone-light.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transition: background-image 0.3s ease;
+}
 
-    .background.dark {
-      opacity: 0;
-    }
+/* Name and title */
 
-    body.dark-mode .background.light {
-      opacity: 0;
-    }
+.identity {
+    position: absolute;
+    z-index: 2;
+    top: 6.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+    color: #111;
+}
 
-    body.dark-mode .background.dark {
-      opacity: 1;
-    }
+.name {
+    margin: 0;
+    font-size: clamp(34px, 4.2vw, 62px);
+    line-height: 1;
+    font-weight: normal;
+    letter-spacing: -1.5px;
+}
 
-    /* Light / dark toggle */
+.subtitle {
+    margin-top: 10px;
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.2;
+    font-weight: normal;
+}
 
-    .mode-toggle {
-      position: absolute;
-      top: 2.2%;
-      right: 2.5%;
-      z-index: 5;
-      display: flex;
-      font: 16px "Times New Roman", Times, serif;
-    }
+/* Navigation columns */
 
-    .mode-toggle button {
-      border: 0;
-      padding: 4px 7px;
-      color: black;
-      background: rgba(255,255,255,.94);
-      font: inherit;
-      cursor: pointer;
-    }
+.navigation {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
 
-    body.dark-mode .mode-toggle button {
-      color: white;
-      background: rgba(0,0,0,.94);
-    }
+.personal {
+    left: 5.3%;
+    top: 40%;
+    transform: rotate(-1.8deg);
+}
 
-    .mode-toggle button[aria-pressed="true"] {
-      text-decoration: underline;
-    }
+.research {
+    left: 43.1%;
+    top: 45%;
+    transform: rotate(0.5deg);
+}
 
-    /* Name and subtitle */
+.misc {
+    left: 74.2%;
+    top: 41%;
+    transform: rotate(1.7deg);
+}
 
+/* Section headings */
+
+.section-heading {
+    display: inline-block;
+    margin: 0 0 3px 0;
+    padding: 3px 8px 4px;
+    font-size: clamp(21px, 2.1vw, 29px);
+    line-height: 1.05;
+    font-weight: bold;
+    color: #111;
+    background: var(--glass-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Individual frosted-glass link strips */
+
+.navigation a {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 9px 5px;
+    font-size: clamp(16px, 1.45vw, 20px);
+    line-height: 1.1;
+    color: var(--link-color);
+    text-decoration: underline;
+    background: var(--glass-color);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition:
+        background-color 0.2s ease,
+        backdrop-filter 0.2s ease;
+}
+
+.navigation a:visited {
+    color: var(--link-color);
+}
+
+.navigation a:hover {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Light / dark toggle */
+
+.mode-toggle {
+    position: absolute;
+    z-index: 5;
+    top: 20px;
+    right: 24px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #111;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+.mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Dark mode */
+
+body.dark-mode {
+    --text-color: #fff;
+    --link-color: #82b7ff;
+    --glass-color: rgba(15, 15, 15, 0.58);
+}
+
+body.dark-mode .background {
+    background-image: url("images/limestone-dark.jpg");
+}
+
+body.dark-mode .identity {
+    color: #fff;
+}
+
+body.dark-mode .section-heading {
+    color: #fff;
+}
+
+body.dark-mode .navigation a {
+    color: #82b7ff;
+}
+
+body.dark-mode .navigation a:visited {
+    color: #82b7ff;
+}
+
+body.dark-mode .navigation a:hover {
+    background: rgba(15, 15, 15, 0.8);
+}
+
+body.dark-mode .mode-toggle {
+    color: #fff;
+    background: rgba(15, 15, 15, 0.7);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+body.dark-mode .mode-toggle:hover {
+    background: rgba(15, 15, 15, 0.9);
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
     .identity {
-      position: absolute;
-      top: 7.2%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      white-space: nowrap;
-      z-index: 2;
+        top: 7%;
+        white-space: normal;
+        width: 90%;
     }
 
-    .identity h1 {
-      display: inline-block;
-      margin: 0;
-      padding: 2px 8px;
-      color: black;
-      background: rgba(255,255,255,.94);
-      font-size: clamp(25px,3vw,42px);
-      font-weight: normal;
+    .name {
+        font-size: 38px;
     }
 
-    .identity p {
-      margin-top: 7px;
-      padding: 2px 6px;
-      display: inline-block;
-      color: black;
-      background: rgba(255,255,255,.94);
-      font-size: 15px;
+    .subtitle {
+        font-size: 15px;
     }
-
-    body.dark-mode .identity h1,
-    body.dark-mode .identity p {
-      color: white;
-      background: rgba(0,0,0,.94);
-    }
-
-    /* Navigation */
-
-    .navigation {
-      position: absolute;
-      z-index: 2;
-      font-size: clamp(15px,1.45vw,20px);
-      line-height: 1.55;
-    }
-
-    .navigation section {
-      margin-bottom: 1.35em;
-    }
-
-    .navigation h2 {
-      display: table;
-      margin: 0 0 .32em;
-      padding: 1px 5px;
-      background: white;
-      color: black;
-      font-size: 1.05em;
-      font-weight: normal;
-    }
-
-    .navigation ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .navigation a {
-      display: inline-block;
-      padding: 0 5px;
-      color: black;
-      background: white;
-      text-decoration: none;
-    }
-
-    body.dark-mode .navigation h2,
-    body.dark-mode .navigation a {
-      color: white;
-      background: black;
-    }
-
-    .navigation a:hover {
-      text-decoration: underline;
-    }
-
-    /* Individual limestone faces */
 
     .personal {
-      left: 5.3%;
-      top: 40%;
-      transform: rotate(-1.8deg);
+        left: 5%;
+        top: 34%;
     }
 
     .research {
-      left: 43.1%;
-      top: 45%;
-      transform: rotate(.5deg);
+        left: 43%;
+        top: 49%;
     }
 
     .misc {
-      left: 74.2%;
-      top: 41%;
-      transform: rotate(1.7deg);
+        left: 68%;
+        top: 67%;
     }
 
-    /* Smaller screens */
+    .navigation {
+        gap: 9px;
+    }
 
-    @media (max-width: 700px) {
-      .navigation {
+    .section-heading {
+        font-size: 20px;
+    }
+
+    .navigation a {
+        font-size: 15px;
+        padding: 4px 7px;
+    }
+
+    .mode-toggle {
+        top: 12px;
+        right: 12px;
         font-size: 13px;
-      }
-
-      .personal {
-        left: 4%;
-        top: 39%;
-      }
-
-      .research {
-        left: 42%;
-        top: 47%;
-      }
-
-      .misc {
-        left: 72%;
-        top: 39%;
-      }
-
-      .identity p {
-        font-size: 12px;
-      }
     }
+}
 
-  </style>
+</style>
 </head>
 
 <body>
 
-<main class="scene">
+<div class="scene">
 
-  <!-- Background images -->
+    <div class="background"></div>
 
-  <img
-    class="background light"
-    src="images/limestone-light.jpg"
-    alt=""
-  >
+    <header class="identity">
+        <h1 class="name">Sam Ullman</h1>
+        <div class="subtitle">
+            Educational Associate in Geology, Carleton College
+        </div>
+    </header>
 
-  <img
-    class="background dark"
-    src="images/limestone-dark.jpg"
-    alt=""
-  >
-
-  <!-- Mode toggle -->
-
-  <div class="mode-toggle">
-    <button id="lightButton" aria-pressed="true">
-      Light
+    <button
+        class="mode-toggle"
+        id="modeToggle"
+        type="button"
+        aria-label="Switch to dark mode"
+    >
+        Dark mode
     </button>
 
-    <button id="darkButton" aria-pressed="false">
-      Dark
-    </button>
-  </div>
+    <nav class="navigation personal">
+        <h2 class="section-heading">Personal</h2>
+        <a href="aboutme.html">About Me</a>
+        <a href="cv.html">Curriculum Vitae</a>
+        <a href="index.html">Legacy Homepage</a>
+    </nav>
 
-  <!-- Identity -->
+    <nav class="navigation research">
+        <h2 class="section-heading">Research</h2>
+        <a href="geology.html">Projects</a>
+    </nav>
 
-  <header class="identity">
-    <h1>Sam Ullman</h1>
+    <nav class="navigation misc">
+        <h2 class="section-heading">Miscellaneous</h2>
+        <a href="aboutsite.html">About This Site</a>
+        <a href="books.html">Favorite Books</a>
+        <a href="grainsizes.html">Grain Sizes Guide</a>
+    </nav>
 
-    <p>
-      Educational Associate in Geology, Carleton College
-    </p>
-  </header>
-
-  <!-- Personal -->
-
-  <nav class="navigation personal">
-    <section>
-      <h2>Personal</h2>
-
-      <ul>
-        <li>
-          <a href="aboutme.html">About Me</a>
-        </li>
-
-        <li>
-          <a href="cv.html">Curriculum Vitae</a>
-        </li>
-
-        <li>
-          <a href="index.html">Legacy Homepage</a>
-        </li>
-      </ul>
-    </section>
-  </nav>
-
-  <!-- Research -->
-
-  <nav class="navigation research">
-    <section>
-      <h2>Research</h2>
-
-      <ul>
-        <li>
-          <a href="geology.html">Projects</a>
-        </li>
-      </ul>
-    </section>
-  </nav>
-
-  <!-- Miscellaneous -->
-
-  <nav class="navigation misc">
-    <section>
-      <h2>Miscellaneous</h2>
-
-      <ul>
-        <li>
-          <a href="aboutsite.html">About This Site</a>
-        </li>
-
-        <li>
-          <a href="books.html">Favorite Books</a>
-        </li>
-
-        <li>
-          <a href="grainsizes.html">Grain Sizes Guide</a>
-        </li>
-      </ul>
-    </section>
-  </nav>
-
-</main>
+</div>
 
 <script>
+const toggle = document.getElementById("modeToggle");
 
-  const lightButton =
-    document.getElementById('lightButton');
+toggle.addEventListener("click", function () {
+    const isDark = document.body.classList.toggle("dark-mode");
 
-  const darkButton =
-    document.getElementById('darkButton');
-
-  function setMode(mode) {
-
-    const dark = mode === 'dark';
-
-    document.body.classList.toggle(
-      'dark-mode',
-      dark
+    toggle.textContent = isDark ? "Light mode" : "Dark mode";
+    toggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
     );
-
-    lightButton.setAttribute(
-      'aria-pressed',
-      String(!dark)
-    );
-
-    darkButton.setAttribute(
-      'aria-pressed',
-      String(dark)
-    );
-  }
-
-  lightButton.addEventListener(
-    'click',
-    () => setMode('light')
-  );
-
-  darkButton.addEventListener(
-    'click',
-    () => setMode('dark')
-  );
-
+});
 </script>
 
 </body>
