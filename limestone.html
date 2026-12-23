@@ -9,7 +9,7 @@
 <style>
 :root {
     --link-color: #0645ad;
-    --glass-color: rgba(255, 255, 255, 0.55);
+    --glass-color: #ffffff;
     --text-color: #111;
 }
 
@@ -50,7 +50,6 @@ body {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    transition: background-image 0.3s ease;
 }
 
 /* Name and title */
@@ -59,9 +58,8 @@ body {
     position: absolute;
     z-index: 2;
     top: 6.5%;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
+    left: 5.3%;
+    text-align: left;
     white-space: nowrap;
     color: #111;
 }
@@ -70,7 +68,7 @@ body {
     margin: 0;
     font-size: clamp(34px, 4.2vw, 62px);
     line-height: 1;
-    font-weight: normal;
+    font-weight: bold;
     letter-spacing: -1.5px;
 }
 
@@ -121,11 +119,9 @@ body {
     font-weight: bold;
     color: #111;
     background: var(--glass-color);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
 }
 
-/* Individual frosted-glass link strips */
+/* Individual white link strips */
 
 .navigation a {
     display: inline-block;
@@ -136,11 +132,7 @@ body {
     color: var(--link-color);
     text-decoration: underline;
     background: var(--glass-color);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition:
-        background-color 0.2s ease,
-        backdrop-filter 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 .navigation a:visited {
@@ -148,9 +140,7 @@ body {
 }
 
 .navigation a:hover {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.82);
 }
 
 /* Light / dark toggle */
@@ -178,7 +168,7 @@ body {
 body.dark-mode {
     --text-color: #fff;
     --link-color: #82b7ff;
-    --glass-color: rgba(15, 15, 15, 0.58);
+    --glass-color: #111111;
 }
 
 body.dark-mode .background {
@@ -202,7 +192,7 @@ body.dark-mode .navigation a:visited {
 }
 
 body.dark-mode .navigation a:hover {
-    background: rgba(15, 15, 15, 0.8);
+    background: #292929;
 }
 
 body.dark-mode .mode-toggle {
@@ -220,6 +210,7 @@ body.dark-mode .mode-toggle:hover {
 @media (max-width: 700px) {
     .identity {
         top: 7%;
+        left: 5%;
         white-space: normal;
         width: 90%;
     }
@@ -277,9 +268,10 @@ body.dark-mode .mode-toggle:hover {
     <div class="background"></div>
 
     <header class="identity">
-        <h1 class="name"><b>Sam Ullman</b>b></h1>
+        <h1 class="name"><b>Sam Ullman</b></h1>
         <div class="subtitle">
-            Educational Associate in Geology, <br>Carleton College
+            Educational Associate in Geology,<br>
+            Carleton College
         </div>
     </header>
 
