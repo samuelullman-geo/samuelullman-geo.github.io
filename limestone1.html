@@ -2,587 +2,497 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171714">
-  <title>Sam Ullman</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --paper: #171714;
-      --ink: #f1eee7;
-      --link: #b6ceff;
-      --muted: rgba(241, 238, 231, .68);
-      --rule: rgba(241, 238, 231, .38);
-
-      --pointer-x: 50vw;
-      --pointer-y: 50vh;
-      --spot-radius: 155px;
-      --drift-x: 0px;
-      --drift-y: 0px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      min-height: 100%;
-      background: var(--paper);
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Newsreader", Georgia, serif;
-      transition: background 300ms ease, color 300ms ease;
-    }
-
-    body.light-mode {
-      --paper: #eeece5;
-      --ink: #171714;
-      --link: #214caa;
-      --muted: rgba(23, 23, 20, .65);
-      --rule: rgba(23, 23, 20, .38);
-    }
-
-    /* PHOTOGRAPH */
-
-    .image-base,
-    .image-reveal {
-      position: fixed;
-      inset: -1.5%;
-      z-index: 0;
-      background-size: cover;
-      background-position: center;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .image-base {
-      background-image: url("images/limestone-dark.jpg");
-      transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(1.025);
-    }
-
-    .image-reveal {
-      background-image: url("images/limestone-light.jpg");
-      opacity: 0;
-      transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(1.025);
-
-      -webkit-mask-image: radial-gradient(
-        circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
-        #000 0%,
-        #000 48%,
-        rgba(0, 0, 0, .85) 65%,
-        rgba(0, 0, 0, .35) 83%,
-        transparent 100%
-      );
-
-      mask-image: radial-gradient(
-        circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
-        #000 0%,
-        #000 48%,
-        rgba(0, 0, 0, .85) 65%,
-        rgba(0, 0, 0, .35) 83%,
-        transparent 100%
-      );
-
-      transition: opacity 450ms ease;
-    }
-
-    body.has-pointer .image-reveal {
-      opacity: 1;
-    }
-
-    body.light-mode .image-base {
-      background-image: url("images/limestone-light.jpg");
-    }
-
-    body.light-mode .image-reveal {
-      background-image: url("images/limestone-dark.jpg");
-    }
-
-    .image-wash {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, .19) 0%,
-        transparent 35%,
-        rgba(0, 0, 0, .12) 100%
-      );
-    }
-
-    body.light-mode .image-wash {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, .08) 0%,
-        transparent 45%,
-        rgba(255, 255, 255, .08) 100%
-      );
-    }
-
-    /* PAGE */
-
-    .page {
-      position: relative;
-      z-index: 2;
-      min-height: 100svh;
-      padding: 27px 5.3% 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* TOP LINE */
-
-    .topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      line-height: 1.5;
-      letter-spacing: .075em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .topline-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .topline-mark {
-      width: 7px;
-      height: 7px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .mode-toggle {
-      appearance: none;
-      border: 0;
-      padding: 4px 0;
-      background: none;
-      color: var(--link);
-      font: inherit;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      letter-spacing: .075em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .mode-toggle:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* IDENTITY */
-
-    .identity {
-      margin-top: clamp(75px, 12vh, 145px);
-      width: fit-content;
-      max-width: 100%;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, .38);
-    }
-
-    .name {
-      margin: 0;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(76px, 11vw, 154px);
-      font-weight: 400;
-      line-height: .79;
-      letter-spacing: -.075em;
-      white-space: nowrap;
-    }
-
-    .name .given {
-      font-style: italic;
-    }
-
-    .name .family {
-      font-style: normal;
-    }
-
-    .subtitle {
-      margin: 23px 0 0 5px;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(16px, 1.5vw, 20px);
-      font-style: italic;
-      line-height: 1.35;
-      color: var(--muted);
-    }
-
-    /* NAVIGATION */
-
-    .navigation {
-      position: relative;
-      flex: 1;
-      min-height: 270px;
-      margin-top: clamp(55px, 9vh, 110px);
-    }
-
-    .nav-group {
-      position: absolute;
-      width: max-content;
-      max-width: 30vw;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, .5);
-    }
-
-    .personal {
-      top: 5%;
-      left: 1.2%;
-      transform: rotate(-1.2deg);
-    }
-
-    .research {
-      top: 30%;
-      left: 43%;
-      transform: rotate(.5deg);
-    }
-
-    .miscellaneous {
-      top: 1%;
-      left: 75%;
-      transform: rotate(1deg);
-    }
-
-    .nav-index {
-      display: block;
-      margin-bottom: 9px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9px;
-      letter-spacing: .09em;
-      color: var(--muted);
-    }
-
-    .nav-heading {
-      margin: 0 0 10px;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 22px;
-      font-style: italic;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .nav-rule {
-      width: 100%;
-      height: 1px;
-      margin-bottom: 11px;
-      background: var(--rule);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
-    }
-
-    .nav-links a {
-      color: var(--link);
-      font-family: "Newsreader", Georgia, serif;
-      font-size: clamp(19px, 1.7vw, 24px);
-      line-height: 1.18;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-      text-decoration-color: transparent;
-      transition:
-        text-decoration-color 180ms ease,
-        transform 180ms ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      text-decoration-color: currentColor;
-      transform: translateX(3px);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 1px solid currentColor;
-      outline-offset: 5px;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      padding-top: 13px;
-      border-top: 1px solid var(--rule);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9px;
-      line-height: 1.6;
-      letter-spacing: .045em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .footer p {
-      margin: 0;
-    }
-
-    .footer a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-      .page {
-        min-height: 100svh;
-        padding: 22px 6% 20px;
-      }
-
-      .topline {
-        font-size: 9px;
-      }
-
-      .identity {
-        margin-top: 15vh;
-      }
-
-      .name {
-        font-size: clamp(66px, 15vw, 105px);
-      }
-
-      .subtitle {
-        margin-top: 18px;
-      }
-
-      .navigation {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 42px 20px;
-        min-height: auto;
-        margin-top: 90px;
-        padding-bottom: 65px;
-      }
-
-      .nav-group {
-        position: static;
-        max-width: none;
-        transform: none;
-      }
-
-      .miscellaneous {
-        grid-column: 1 / -1;
-      }
-
-      .nav-heading {
-        font-size: 21px;
-      }
-
-      .nav-links a {
-        font-size: 21px;
-      }
-
-      .footer {
-        font-size: 8px;
-      }
-
-      .image-reveal {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-
-      .image-reveal {
-        display: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171714">
+    <title>Sam Ullman</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #f1eee7;
+            --link: #b6ceff;
+            --rule: rgba(241, 238, 231, 0.5);
+
+            --pointer-x: 50vw;
+            --pointer-y: 50vh;
+            --spot-radius: 155px;
+
+            --drift-x: 0px;
+            --drift-y: 0px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: #171714;
+            color: var(--ink);
+            font-family: "Newsreader", Georgia, serif;
+        }
+
+        body.light-mode {
+            --ink: #171714;
+            --link: #153fbd;
+            --rule: rgba(23, 23, 20, 0.5);
+            background: #d5d1c8;
+        }
+
+        /* PHOTOGRAPHIC SURFACE */
+
+        .image-world {
+            position: fixed;
+            z-index: -1;
+            inset: -20px;
+            overflow: hidden;
+            transform:
+                translate3d(var(--drift-x), var(--drift-y), 0)
+                scale(1.025);
+            will-change: transform;
+        }
+
+        .image-base,
+        .image-reveal {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .image-base {
+            background-image: url("images/limestone-dark.jpg");
+        }
+
+        .image-reveal {
+            background-image: url("images/limestone-light.jpg");
+            opacity: 0;
+            pointer-events: none;
+
+            -webkit-mask-image: radial-gradient(
+                circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
+                #000 0%,
+                #000 48%,
+                rgba(0, 0, 0, 0.85) 65%,
+                rgba(0, 0, 0, 0.35) 83%,
+                transparent 100%
+            );
+
+            mask-image: radial-gradient(
+                circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
+                #000 0%,
+                #000 48%,
+                rgba(0, 0, 0, 0.85) 65%,
+                rgba(0, 0, 0, 0.35) 83%,
+                transparent 100%
+            );
+
+            transition: opacity 450ms ease;
+        }
+
+        body.has-pointer .image-reveal {
+            opacity: 1;
+        }
+
+        body.light-mode .image-base {
+            background-image: url("images/limestone-light.jpg");
+        }
+
+        body.light-mode .image-reveal {
+            background-image: url("images/limestone-dark.jpg");
+        }
+
+        /* IDENTITY */
+
+        .identity {
+            position: absolute;
+            z-index: 2;
+            top: 7%;
+            left: 5.3%;
+            color: var(--ink);
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        body.light-mode .identity {
+            text-shadow: 0 1px 5px rgba(255, 255, 255, 0.6);
+        }
+
+        .name {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(76px, 10.5vw, 150px);
+            font-weight: 400;
+            line-height: 0.82;
+            letter-spacing: -0.075em;
+        }
+
+        .name .given {
+            font-style: italic;
+        }
+
+        .name .family {
+            font-style: normal;
+        }
+
+        .subtitle {
+            margin-top: 19px;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(16px, 1.5vw, 20px);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.35;
+            letter-spacing: 0;
+        }
+
+        /* LIGHT / DARK TOGGLE */
+
+        .mode-toggle {
+            position: absolute;
+            z-index: 10;
+            top: 25px;
+            right: 28px;
+            padding: 5px 0;
+            border: 0;
+            border-bottom: 1px solid var(--rule);
+            border-radius: 0;
+            background: transparent;
+            color: var(--ink);
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
+            cursor: pointer;
+        }
+
+        .mode-toggle:hover {
+            border-bottom-color: var(--ink);
+        }
+
+        /* TEXT-FORWARD NAVIGATION */
+
+        .navigation {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .nav-group {
+            position: absolute;
+            width: max-content;
+            max-width: 30vw;
+            pointer-events: auto;
+            color: var(--ink);
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+        }
+
+        body.light-mode .nav-group {
+            text-shadow: 0 1px 5px rgba(255, 255, 255, 0.65);
+        }
+
+        .personal {
+            top: 45%;
+            left: 6.5%;
+            transform: rotate(-1.6deg);
+        }
+
+        .research {
+            top: 55%;
+            left: 43%;
+            transform: rotate(0.7deg);
+        }
+
+        .miscellaneous {
+            top: 44%;
+            left: 73.5%;
+            transform: rotate(1.5deg);
+        }
+
+        .nav-heading {
+            margin: 0 0 9px;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 19px;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            color: var(--link);
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(19px, 1.7vw, 24px);
+            line-height: 1.2;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: transparent;
+            transition:
+                text-decoration-color 180ms ease,
+                transform 180ms ease;
+        }
+
+        .nav-links a:hover {
+            text-decoration-color: currentColor;
+            transform: translateX(3px);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            body {
+                min-height: 100vh;
+                min-height: 100svh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .image-world {
+                position: fixed;
+            }
+
+            .identity {
+                top: 8%;
+                left: 7%;
+                width: 86%;
+                white-space: normal;
+            }
+
+            .name {
+                font-size: clamp(65px, 18vw, 112px);
+                letter-spacing: -0.07em;
+            }
+
+            .subtitle {
+                margin-top: 15px;
+                font-size: 16px;
+            }
+
+            .mode-toggle {
+                top: 15px;
+                right: 17px;
+                font-size: 14px;
+            }
+
+            .navigation {
+                position: relative;
+                inset: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 32px;
+                margin-top: 46vh;
+                padding: 0 8% 90px;
+            }
+
+            .nav-group {
+                position: relative;
+                top: auto;
+                left: auto;
+                max-width: 90%;
+                transform: none;
+            }
+
+            .nav-heading {
+                font-size: 18px;
+            }
+
+            .nav-links a {
+                font-size: 21px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+            .image-world {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <div class="image-base" aria-hidden="true"></div>
-  <div class="image-reveal" aria-hidden="true"></div>
-  <div class="image-wash" aria-hidden="true"></div>
 
-  <main class="page">
+    <div class="image-world" aria-hidden="true">
+        <div class="image-base"></div>
+        <div class="image-reveal"></div>
+    </div>
 
-    <header class="topline">
-      <div class="topline-left">
-        <span class="topline-mark" aria-hidden="true"></span>
-        <span>Sam Ullman / Personal Website</span>
-      </div>
-
-      <button
+    <button
         class="mode-toggle"
         id="modeToggle"
         type="button"
         aria-label="Switch to light mode"
-      >
+    >
         Light mode
-      </button>
+    </button>
+
+    <header class="identity">
+        <h1 class="name">
+            <span class="given">Sam</span>
+            <span class="family">Ullman</span>
+        </h1>
+
+        <div class="subtitle">
+            Educational Associate in Geology,<br>
+            Carleton College
+        </div>
     </header>
-
-    <section class="identity" aria-label="Introduction">
-      <h1 class="name">
-        <span class="given">Sam</span>
-        <span class="family">Ullman</span>
-      </h1>
-
-      <p class="subtitle">
-        Educational Associate in Geology,<br>
-        Carleton College
-      </p>
-    </section>
 
     <nav class="navigation" aria-label="Main navigation">
 
-      <section class="nav-group personal">
-        <span class="nav-index">01 / PERSONAL</span>
-        <h2 class="nav-heading">Personal</h2>
-        <div class="nav-rule"></div>
-        <div class="nav-links">
-          <a href="aboutme.html">About Me</a>
-          <a href="cv.html">Curriculum Vitae</a>
-          <a href="index.html">Legacy Homepage</a>
-        </div>
-      </section>
+        <section class="nav-group personal">
+            <h2 class="nav-heading">Personal</h2>
+            <div class="nav-links">
+                <a href="aboutme.html">About Me</a>
+                <a href="cv.html">Curriculum Vitae</a>
+                <a href="index.html">Legacy Homepage</a>
+            </div>
+        </section>
 
-      <section class="nav-group research">
-        <span class="nav-index">02 / RESEARCH</span>
-        <h2 class="nav-heading">Research</h2>
-        <div class="nav-rule"></div>
-        <div class="nav-links">
-          <a href="geology.html">Projects</a>
-        </div>
-      </section>
+        <section class="nav-group research">
+            <h2 class="nav-heading">Research</h2>
+            <div class="nav-links">
+                <a href="geology.html">Projects</a>
+            </div>
+        </section>
 
-      <section class="nav-group miscellaneous">
-        <span class="nav-index">03 / ELSEWHERE</span>
-        <h2 class="nav-heading">Miscellaneous</h2>
-        <div class="nav-rule"></div>
-        <div class="nav-links">
-          <a href="aboutsite.html">About This Site</a>
-          <a href="books.html">Favorite Books</a>
-          <a href="grainsizes.html">Grain Sizes Guide</a>
-        </div>
-      </section>
+        <section class="nav-group miscellaneous">
+            <h2 class="nav-heading">Miscellaneous</h2>
+            <div class="nav-links">
+                <a href="aboutsite.html">About This Site</a>
+                <a href="books.html">Favorite Books</a>
+                <a href="grainsizes.html">Grain Sizes Guide</a>
+            </div>
+        </section>
 
     </nav>
 
-    <footer class="footer">
-      <p>Geology &amp; other things</p>
-      <p><a href="aboutsite.html">About this website</a></p>
-    </footer>
+    <script>
+        /* LIGHT / DARK TOGGLE */
 
-  </main>
+        const modeToggle = document.getElementById("modeToggle");
 
-  <script>
-    const body = document.body;
-    const toggle = document.getElementById("modeToggle");
+        modeToggle.addEventListener("click", function () {
+            const isLight = document.body.classList.toggle("light-mode");
 
-    toggle.addEventListener("click", () => {
-      body.classList.toggle("light-mode");
+            modeToggle.textContent = isLight ? "Dark mode" : "Light mode";
 
-      const isLight = body.classList.contains("light-mode");
+            modeToggle.setAttribute(
+                "aria-label",
+                isLight ? "Switch to dark mode" : "Switch to light mode"
+            );
+        });
 
-      toggle.textContent = isLight ? "Dark mode" : "Light mode";
-      toggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-      );
-    });
 
-    // Cursor-centered photograph reveal
+        /* CURSOR REVEAL */
 
-    const finePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    );
+        const root = document.documentElement;
+        const body = document.body;
 
-    if (finePointer.matches) {
-      let targetX = window.innerWidth / 2;
-      let targetY = window.innerHeight / 2;
-      let currentX = targetX;
-      let currentY = targetY;
-      let animationFrame;
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
 
-      function updatePointer(event) {
-        targetX = event.clientX;
-        targetY = event.clientY;
-        body.classList.add("has-pointer");
+        let currentX = targetX;
+        let currentY = targetY;
 
-        if (!animationFrame) {
-          animationFrame = requestAnimationFrame(animateReveal);
+        let animationFrame = null;
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        function animateReveal() {
+            const easing = reduceMotion.matches ? 1 : 0.15;
+
+            currentX += (targetX - currentX) * easing;
+            currentY += (targetY - currentY) * easing;
+
+            root.style.setProperty("--pointer-x", currentX + "px");
+            root.style.setProperty("--pointer-y", currentY + "px");
+
+            const dx = (targetX / window.innerWidth - 0.5) * -7;
+            const dy = (targetY / window.innerHeight - 0.5) * -7;
+
+            root.style.setProperty("--drift-x", dx + "px");
+            root.style.setProperty("--drift-y", dy + "px");
+
+            const distance = Math.hypot(
+                targetX - currentX,
+                targetY - currentY
+            );
+
+            if (distance > 0.5) {
+                animationFrame = requestAnimationFrame(animateReveal);
+            } else {
+                currentX = targetX;
+                currentY = targetY;
+                root.style.setProperty("--pointer-x", currentX + "px");
+                root.style.setProperty("--pointer-y", currentY + "px");
+                animationFrame = null;
+            }
         }
-      }
 
-      function animateReveal() {
-        currentX += (targetX - currentX) * 0.12;
-        currentY += (targetY - currentY) * 0.12;
+        function updatePointer(event) {
+            targetX = event.clientX;
+            targetY = event.clientY;
 
-        document.documentElement.style.setProperty(
-          "--pointer-x",
-          `${currentX}px`
-        );
+            body.classList.add("has-pointer");
 
-        document.documentElement.style.setProperty(
-          "--pointer-y",
-          `${currentY}px`
-        );
-
-        const dx = (currentX - window.innerWidth / 2) * -0.006;
-        const dy = (currentY - window.innerHeight / 2) * -0.006;
-
-        document.documentElement.style.setProperty(
-          "--drift-x",
-          `${dx}px`
-        );
-
-        document.documentElement.style.setProperty(
-          "--drift-y",
-          `${dy}px`
-        );
-
-        if (
-          Math.abs(targetX - currentX) > 0.2 ||
-          Math.abs(targetY - currentY) > 0.2
-        ) {
-          animationFrame = requestAnimationFrame(animateReveal);
-        } else {
-          animationFrame = null;
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(animateReveal);
+            }
         }
-      }
 
-      window.addEventListener("pointermove", updatePointer);
+        document.addEventListener("pointermove", updatePointer, {
+            passive: true
+        });
 
-      window.addEventListener("pointerleave", () => {
-        body.classList.remove("has-pointer");
-      });
-    }
-  </script>
+        document.addEventListener("pointerdown", updatePointer, {
+            passive: true
+        });
+
+        document.addEventListener("mouseleave", function () {
+            body.classList.remove("has-pointer");
+        });
+
+        window.addEventListener("blur", function () {
+            body.classList.remove("has-pointer");
+        });
+
+        window.addEventListener("resize", function () {
+            targetX = Math.min(targetX, window.innerWidth);
+            targetY = Math.min(targetY, window.innerHeight);
+
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(animateReveal);
+            }
+        });
+    </script>
+
 </body>
 </html>
