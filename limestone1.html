@@ -9,17 +9,17 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --ink: #f1eee7;
             --link: #b6ceff;
-            --rule: rgba(241, 238, 231, 0.7);
+            --rule: rgba(241, 238, 231, 0.5);
 
             --pointer-x: 50vw;
             --pointer-y: 50vh;
-            --spot-radius: 235px;
+            --spot-radius: 155px;
 
             --drift-x: 0px;
             --drift-y: 0px;
@@ -47,14 +47,11 @@
         body.light-mode {
             --ink: #171714;
             --link: #153fbd;
-            --rule: rgba(23, 23, 20, 0.7);
-
+            --rule: rgba(23, 23, 20, 0.5);
             background: #d5d1c8;
         }
 
-        /* --------------------------------------------------
-           PHOTOGRAPHIC SURFACE
-        -------------------------------------------------- */
+        /* PHOTOGRAPHIC SURFACE */
 
         .image-world {
             position: fixed;
@@ -76,49 +73,39 @@
             background-repeat: no-repeat;
         }
 
-        /* The page begins with the dark photograph. */
-
         .image-base {
             background-image: url("images/limestone-dark.jpg");
         }
 
-        /* The light photograph is underneath the cursor. */
-
         .image-reveal {
             background-image: url("images/limestone-light.jpg");
-
             opacity: 0;
             pointer-events: none;
 
             -webkit-mask-image: radial-gradient(
                 circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
                 #000 0%,
-                #000 56%,
-                rgba(0, 0, 0, 0.88) 67%,
-                rgba(0, 0, 0, 0.48) 83%,
+                #000 48%,
+                rgba(0, 0, 0, 0.85) 65%,
+                rgba(0, 0, 0, 0.35) 83%,
                 transparent 100%
             );
 
             mask-image: radial-gradient(
                 circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
                 #000 0%,
-                #000 56%,
-                rgba(0, 0, 0, 0.88) 67%,
-                rgba(0, 0, 0, 0.48) 83%,
+                #000 48%,
+                rgba(0, 0, 0, 0.85) 65%,
+                rgba(0, 0, 0, 0.35) 83%,
                 transparent 100%
             );
 
-            transition: opacity 500ms ease;
+            transition: opacity 450ms ease;
         }
 
         body.has-pointer .image-reveal {
             opacity: 1;
         }
-
-        /*
-          The toggle reverses the photographs:
-          light becomes the background, dark becomes the reveal.
-        */
 
         body.light-mode .image-base {
             background-image: url("images/limestone-light.jpg");
@@ -128,9 +115,7 @@
             background-image: url("images/limestone-dark.jpg");
         }
 
-        /* --------------------------------------------------
-           IDENTITY
-        -------------------------------------------------- */
+        /* IDENTITY */
 
         .identity {
             position: absolute;
@@ -164,47 +149,39 @@
         }
 
         .subtitle {
-            margin-top: 22px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 10px;
-            line-height: 1.9;
+            margin-top: 19px;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: clamp(16px, 1.5vw, 20px);
+            font-style: italic;
             font-weight: 400;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
+            line-height: 1.35;
+            letter-spacing: 0;
         }
 
-        /* --------------------------------------------------
-           LIGHT / DARK TOGGLE
-        -------------------------------------------------- */
+        /* LIGHT / DARK TOGGLE */
 
         .mode-toggle {
             position: absolute;
             z-index: 10;
             top: 25px;
             right: 28px;
-
             padding: 5px 0;
             border: 0;
             border-bottom: 1px solid var(--rule);
             border-radius: 0;
-
             background: transparent;
             color: var(--ink);
-
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 10px;
-            letter-spacing: 0.04em;
-
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
             cursor: pointer;
         }
 
         .mode-toggle:hover {
-            font-style: italic;
+            border-bottom-color: var(--ink);
         }
 
-        /* --------------------------------------------------
-           NAVIGATION
-        -------------------------------------------------- */
+        /* TEXT-FORWARD NAVIGATION */
 
         .navigation {
             position: absolute;
@@ -244,130 +221,42 @@
             transform: rotate(1.5deg);
         }
 
-        /* CATEGORY LABELS */
-
-        .group-toggle {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: inherit;
-
-            font-family: inherit;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .group-name {
+        .nav-heading {
+            margin: 0 0 9px;
             font-family: "Newsreader", Georgia, serif;
-            font-size: clamp(33px, 3.5vw, 50px);
-            font-weight: 400;
-            line-height: 1;
-            letter-spacing: -0.045em;
-
-            transition:
-                font-style 200ms ease,
-                letter-spacing 250ms ease;
-        }
-
-        .group-toggle:hover .group-name,
-        .nav-group:focus-within .group-name,
-        .nav-group.is-open .group-name,
-        .nav-group.is-hovered .group-name {
+            font-size: 19px;
             font-style: italic;
-            letter-spacing: -0.025em;
+            font-weight: 400;
+            line-height: 1.2;
         }
 
-        /* THE RULE APPEARS WHEN A SECTION OPENS */
-
-        .group-rule {
-            display: block;
-            width: min(22vw, 245px);
-            height: 1px;
-            margin-top: 10px;
-            background: var(--rule);
-
-            transform: scaleX(0);
-            transform-origin: left;
-
-            transition: transform 400ms cubic-bezier(.2, .7, .2, 1);
-        }
-
-        .nav-group:hover .group-rule,
-        .nav-group:focus-within .group-rule,
-        .nav-group.is-open .group-rule,
-        .nav-group.is-hovered .group-rule {
-            transform: scaleX(1);
-        }
-
-        /* LINKS UNFOLD FROM THE CATEGORY */
-
-        .group-links {
+        .nav-links {
             display: flex;
             flex-direction: column;
-            gap: 9px;
-
-            max-height: 0;
-            margin-top: 0;
-            margin-left: 26px;
-            overflow: hidden;
-
-            visibility: hidden;
-            opacity: 0;
-            transform: translateY(9px);
-
-            transition:
-                max-height 450ms ease,
-                margin-top 250ms ease,
-                opacity 250ms ease,
-                transform 350ms cubic-bezier(.2, .7, .2, 1),
-                visibility 0s linear 350ms;
+            align-items: flex-start;
+            gap: 5px;
         }
 
-        .nav-group:hover .group-links,
-        .nav-group:focus-within .group-links,
-        .nav-group.is-open .group-links,
-        .nav-group.is-hovered .group-links {
-            max-height: 200px;
-            margin-top: 16px;
-            opacity: 1;
-            transform: translateY(0);
-            visibility: visible;
-
-            transition-delay: 0s;
-        }
-
-        .group-links a {
-            display: block;
-            width: fit-content;
-
+        .nav-links a {
             color: var(--link);
             font-family: "Newsreader", Georgia, serif;
             font-size: clamp(19px, 1.7vw, 24px);
-            line-height: 1.18;
-
-            text-decoration: none;
-            text-decoration-line: underline;
-            text-decoration-color: transparent;
+            line-height: 1.2;
+            text-decoration: underline;
             text-decoration-thickness: 1px;
-            text-underline-offset: 5px;
-
+            text-underline-offset: 3px;
+            text-decoration-color: transparent;
             transition:
-                transform 250ms ease,
-                text-decoration-color 200ms ease;
+                text-decoration-color 180ms ease,
+                transform 180ms ease;
         }
 
-        .group-links a:hover {
-            transform: translateX(6px);
+        .nav-links a:hover {
             text-decoration-color: currentColor;
+            transform: translateX(3px);
         }
 
-        /* --------------------------------------------------
-           MOBILE
-        -------------------------------------------------- */
+        /* MOBILE */
 
         @media (max-width: 700px) {
             body {
@@ -394,25 +283,23 @@
             }
 
             .subtitle {
-                margin-top: 16px;
-                font-size: 9px;
+                margin-top: 15px;
+                font-size: 16px;
             }
 
             .mode-toggle {
                 top: 15px;
                 right: 17px;
-                font-size: 9px;
+                font-size: 14px;
             }
 
             .navigation {
                 position: relative;
                 inset: auto;
-
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 39px;
-
+                gap: 32px;
                 margin-top: 46vh;
                 padding: 0 8% 90px;
             }
@@ -425,30 +312,19 @@
                 transform: none;
             }
 
-            .group-name {
-                font-size: 39px;
+            .nav-heading {
+                font-size: 18px;
             }
 
-            .group-rule {
-                width: 190px;
-            }
-
-            .group-links {
-                margin-left: 24px;
-            }
-
-            .group-links a {
+            .nav-links a {
                 font-size: 21px;
             }
         }
-
-        /* MOTION ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
             *::after {
-                scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
             }
 
@@ -461,14 +337,10 @@
 
 <body>
 
-    <!-- TWO PHOTOGRAPHS, ONE INTERACTIVE SURFACE -->
-
     <div class="image-world" aria-hidden="true">
         <div class="image-base"></div>
         <div class="image-reveal"></div>
     </div>
-
-    <!-- THE ORIGINAL LIGHT / DARK TOGGLE -->
 
     <button
         class="mode-toggle"
@@ -479,8 +351,6 @@
         Light mode
     </button>
 
-    <!-- NAME AND TITLE -->
-
     <header class="identity">
         <h1 class="name">
             <span class="given">Sam</span>
@@ -488,28 +358,16 @@
         </h1>
 
         <div class="subtitle">
-            Educational Associate in Geology<br>
+            Educational Associate in Geology,<br>
             Carleton College
         </div>
     </header>
 
-    <!-- NAVIGATION -->
-
     <nav class="navigation" aria-label="Main navigation">
 
         <section class="nav-group personal">
-            <button
-                class="group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="personal-links"
-            >
-                <span class="group-name">Personal</span>
-            </button>
-
-            <span class="group-rule"></span>
-
-            <div class="group-links" id="personal-links">
+            <h2 class="nav-heading">Personal</h2>
+            <div class="nav-links">
                 <a href="aboutme.html">About Me</a>
                 <a href="cv.html">Curriculum Vitae</a>
                 <a href="index.html">Legacy Homepage</a>
@@ -517,35 +375,15 @@
         </section>
 
         <section class="nav-group research">
-            <button
-                class="group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="research-links"
-            >
-                <span class="group-name">Research</span>
-            </button>
-
-            <span class="group-rule"></span>
-
-            <div class="group-links" id="research-links">
+            <h2 class="nav-heading">Research</h2>
+            <div class="nav-links">
                 <a href="geology.html">Projects</a>
             </div>
         </section>
 
         <section class="nav-group miscellaneous">
-            <button
-                class="group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="misc-links"
-            >
-                <span class="group-name">Miscellaneous</span>
-            </button>
-
-            <span class="group-rule"></span>
-
-            <div class="group-links" id="misc-links">
+            <h2 class="nav-heading">Miscellaneous</h2>
+            <div class="nav-links">
                 <a href="aboutsite.html">About This Site</a>
                 <a href="books.html">Favorite Books</a>
                 <a href="grainsizes.html">Grain Sizes Guide</a>
@@ -555,12 +393,7 @@
     </nav>
 
     <script>
-        /* --------------------------------------------------
-           LIGHT / DARK PHOTOGRAPH TOGGLE
-
-           The page starts dark. The button switches the
-           underlying image and reverses the cursor reveal.
-        -------------------------------------------------- */
+        /* LIGHT / DARK TOGGLE */
 
         const modeToggle = document.getElementById("modeToggle");
 
@@ -576,12 +409,7 @@
         });
 
 
-        /* --------------------------------------------------
-           CURSOR REVEAL
-
-           The light photograph follows the cursor with a
-           slight delay, like moving across a surface.
-        -------------------------------------------------- */
+        /* CURSOR REVEAL */
 
         const root = document.documentElement;
         const body = document.body;
@@ -599,7 +427,7 @@
         );
 
         function animateReveal() {
-            const easing = reduceMotion.matches ? 1 : 0.13;
+            const easing = reduceMotion.matches ? 1 : 0.15;
 
             currentX += (targetX - currentX) * easing;
             currentY += (targetY - currentY) * easing;
@@ -607,8 +435,8 @@
             root.style.setProperty("--pointer-x", currentX + "px");
             root.style.setProperty("--pointer-y", currentY + "px");
 
-            const dx = (targetX / window.innerWidth - 0.5) * -9;
-            const dy = (targetY / window.innerHeight - 0.5) * -9;
+            const dx = (targetX / window.innerWidth - 0.5) * -7;
+            const dy = (targetY / window.innerHeight - 0.5) * -7;
 
             root.style.setProperty("--drift-x", dx + "px");
             root.style.setProperty("--drift-y", dy + "px");
@@ -623,10 +451,8 @@
             } else {
                 currentX = targetX;
                 currentY = targetY;
-
                 root.style.setProperty("--pointer-x", currentX + "px");
                 root.style.setProperty("--pointer-y", currentY + "px");
-
                 animationFrame = null;
             }
         }
@@ -636,20 +462,6 @@
             targetY = event.clientY;
 
             body.classList.add("has-pointer");
-
-            /*
-              The revealed area grows slightly when the cursor
-              approaches text or navigation.
-            */
-
-            const nearContent = event.target.closest(
-                ".nav-group, .identity, .mode-toggle"
-            );
-
-            root.style.setProperty(
-                "--spot-radius",
-                nearContent ? "300px" : "235px"
-            );
 
             if (!animationFrame) {
                 animationFrame = requestAnimationFrame(animateReveal);
@@ -671,85 +483,6 @@
         window.addEventListener("blur", function () {
             body.classList.remove("has-pointer");
         });
-
-
-        /* --------------------------------------------------
-           NAVIGATION INTERACTION
-
-           Hover and keyboard focus reveal links on desktop.
-           Clicking a heading opens or closes it, including
-           on touch screens.
-        -------------------------------------------------- */
-
-        const groups = Array.from(
-            document.querySelectorAll(".nav-group")
-        );
-
-        function updateGroupState(group) {
-            const trigger = group.querySelector(".group-toggle");
-
-            const expanded =
-                group.classList.contains("is-open") ||
-                group.classList.contains("is-hovered") ||
-                group.matches(":focus-within");
-
-            trigger.setAttribute("aria-expanded", String(expanded));
-        }
-
-        groups.forEach((group) => {
-            const trigger = group.querySelector(".group-toggle");
-
-            group.addEventListener("pointerenter", function (event) {
-                if (event.pointerType === "touch") return;
-
-                group.classList.add("is-hovered");
-                updateGroupState(group);
-            });
-
-            group.addEventListener("pointerleave", function (event) {
-                if (event.pointerType === "touch") return;
-
-                group.classList.remove("is-hovered");
-                updateGroupState(group);
-            });
-
-            group.addEventListener("focusin", function () {
-                updateGroupState(group);
-            });
-
-            group.addEventListener("focusout", function () {
-                requestAnimationFrame(() => updateGroupState(group));
-            });
-
-            trigger.addEventListener("click", function () {
-                const shouldOpen = !group.classList.contains("is-open");
-
-                groups.forEach((otherGroup) => {
-                    otherGroup.classList.remove("is-open");
-                    updateGroupState(otherGroup);
-                });
-
-                if (shouldOpen) {
-                    group.classList.add("is-open");
-                }
-
-                updateGroupState(group);
-            });
-        });
-
-        document.addEventListener("pointerdown", function (event) {
-            if (event.target.closest(".nav-group")) return;
-
-            groups.forEach((group) => {
-                group.classList.remove("is-open");
-                updateGroupState(group);
-            });
-        });
-
-
-        /* --------------------------------------------------
-           RESIZE
-        -------------------------------------------------- */
 
         window.addEventListener("resize", function () {
             targetX = Math.min(targetX, window.innerWidth);
