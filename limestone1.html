@@ -12,6 +12,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 
     <style>
+
+        /* LOCAL FONT */
+
+        @font-face {
+            font-family: "Arial Narrow";
+            src: url("fonts/arial-narrow.woff") format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             --ink: #f1eee7;
             --link: #b6ceff;
@@ -131,13 +142,15 @@
             text-shadow: 0 1px 5px rgba(255, 255, 255, 0.6);
         }
 
+        /* NAME */
+
         .name {
             margin: 0;
-            font-family: "Newsreader", Georgia, serif;
+            font-family: "Arial Narrow", sans-serif;
             font-size: clamp(76px, 10.5vw, 150px);
             font-weight: 400;
-            line-height: 0.82;
-            letter-spacing: -0.075em;
+            line-height: 0.88;
+            letter-spacing: -0.035em;
         }
 
         .name .given {
@@ -259,6 +272,7 @@
         /* MOBILE */
 
         @media (max-width: 700px) {
+
             body {
                 min-height: 100vh;
                 min-height: 100svh;
@@ -279,7 +293,7 @@
 
             .name {
                 font-size: clamp(65px, 18vw, 112px);
-                letter-spacing: -0.07em;
+                letter-spacing: -0.035em;
             }
 
             .subtitle {
@@ -332,6 +346,7 @@
                 transform: none;
             }
         }
+
     </style>
 </head>
 
@@ -393,6 +408,7 @@
     </nav>
 
     <script>
+
         /* LIGHT / DARK TOGGLE */
 
         const modeToggle = document.getElementById("modeToggle");
@@ -451,8 +467,10 @@
             } else {
                 currentX = targetX;
                 currentY = targetY;
+
                 root.style.setProperty("--pointer-x", currentX + "px");
                 root.style.setProperty("--pointer-y", currentY + "px");
+
                 animationFrame = null;
             }
         }
@@ -492,6 +510,7 @@
                 animationFrame = requestAnimationFrame(animateReveal);
             }
         });
+
     </script>
 
 </body>
