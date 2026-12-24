@@ -10,7 +10,6 @@
 
 /* =========================================================
    1. GLOBAL SETTINGS
-   These settings establish the basic appearance of the page.
    ========================================================= */
 
 * {
@@ -18,9 +17,7 @@
 }
 
 /* CATEGORY COLORS
-   Change the hex codes below to change each category's color.
-   The circles and paragraph underlines will update together.
-   Geo = Geoscience Education; Clay = Ceramic Sciences. */
+   Change these values to update the circles and underlines. */
 
 :root {
   --geo-color: #FF616B;
@@ -31,130 +28,82 @@ body {
   margin: 0;
 
   /* PAGE MARGINS
-     First number = top/bottom padding.
-     Second number = left/right padding.
-     Increase 4.2% to bring the content farther inward. */
+     First value = top/bottom.
+     Second value = left/right. */
 
   padding: 32px 4.2%;
 
   background: white;
   color: #211d1b;
-
-  /* FONT
-     The browser uses Arial Narrow if available,
-     otherwise it falls back to Times New Roman. */
-
   font-family: "Arial Narrow", "Times New Roman", serif;
 }
 
 
 /* =========================================================
    2. PAGE HEADING
-   Controls the large "Research" title.
    ========================================================= */
 
 .heading {
-
-  /* POSITION
-     First value = space below the heading.
-     Second value = indentation from the left. */
-
   margin: 0 0 65px 5.8%;
-
-  /* Increase or decrease to change heading size. */
   font-size: 68px;
-
-  /* Normal = not bold. */
   font-weight: normal;
-
-  /* Negative values tighten the spacing between letters.
-     Positive values spread the letters farther apart. */
-
   letter-spacing: -1.5px;
 }
 
 
 /* =========================================================
    3. MAIN PAGE LAYOUT
-   Divides the page into a left column and a right column.
    ========================================================= */
 
 .content {
   display: grid;
 
-  /* COLUMN WIDTHS
-     First value = left column (key and introductory text).
-     Second value = right column (projects).
-     Increase 28% to widen the left column.
-     The right column automatically takes the remaining space. */
+  /* First value = left column width.
+     Second value = right column width. */
 
   grid-template-columns: 28% 1fr;
 
-  /* Horizontal distance between the two columns.
-     Increase to create more space between them. */
-
+  /* Space between the two columns. */
   column-gap: 5%;
 
-  /* Minimum height of the main content area. */
   min-height: 630px;
 }
 
 
 /* =========================================================
    4. LEFT COLUMN: CATEGORY KEY
-   Controls the horizontal rule, colored circles, and labels.
    ========================================================= */
 
 .legend {
-
-  /* Indents the key and introductory paragraph.
-     Increase to move them farther from the left edge. */
-
   padding-left: 5.8%;
 }
 
-/* HORIZONTAL RULE ABOVE THE CATEGORY KEY */
-
 .legend-line {
-  width: 83%;                /* Increase for a longer line. */
-  height: 2px;               /* Increase for a thicker line. */
+  width: 83%;
+  height: 2px;
   background: #211d1b;
-
-  /* Distance between the rule and the circles. */
   margin-bottom: 15px;
 }
 
-/* ARRANGEMENT OF THE TWO CATEGORY MARKERS */
-
 .categories {
   display: flex;
-
-  /* Distance between the two circles.
-     Increase to separate the categories farther. */
-
   gap: 24px;
 }
 
-/* INDIVIDUAL CATEGORY MARKER */
-
 .category {
   position: relative;
-  width: 44px;               /* Width reserved for each marker. */
-  height: 145px;             /* Vertical space reserved for label. */
-
-  /* Prevents the markers from shrinking. */
+  width: 44px;
+  height: 145px;
   flex-shrink: 0;
 }
 
-/* CIRCLES */
+/* Flat oval category markers. */
 
 .circle {
   width: 44px;
   height: 20px;
   border-radius: 50%;
 }
-
-/* Each circle uses its corresponding color variable. */
 
 .geo .circle {
   background: var(--geo-color);
@@ -167,75 +116,38 @@ body {
 
 /* =========================================================
    5. CATEGORY LABELS
-   These are the diagonal labels beneath the circles.
-   They intentionally have NO underlines.
    ========================================================= */
 
 .category-label {
   position: absolute;
-
-  /* Position of label relative to its circle.
-     Increase top to move it down.
-     Increase left to move it right. */
-
   top: 32px;
   left: 32px;
-
-  /* Prevents the words from wrapping onto multiple lines. */
   white-space: nowrap;
-
-  /* Label font size. */
   font-size: 19px;
-
-  /* Rotation angle.
-     Increase for a steeper diagonal.
-     Decrease for a flatter diagonal. */
-
   transform: rotate(55deg);
-
-  /* Determines the point around which the text rotates. */
   transform-origin: top left;
 }
 
 
 /* =========================================================
    6. INTRODUCTORY PARAGRAPH
-   Controls the small block of text below the category key.
    ========================================================= */
 
 .intro {
-
-  /* WIDTH
-     100% fills the available left column.
-     Increase beyond 100% to extend toward the divider.
-     Decrease to make the paragraph narrower. */
+  /* Width of paragraph.
+     Increase beyond 100% to extend toward the divider. */
 
   width: 100%;
 
-  /* POSITION
-     Increase margin-top to move the paragraph down.
-     Decrease it to move the paragraph up.
-     margin-left moves it horizontally. */
-
+  /* Vertical and horizontal positioning. */
   margin-top: 230px;
   margin-left: 0px;
-
-  /* FONT
-     Change the font family or size independently
-     of the rest of the page. */
 
   font-family: "Times New Roman", serif;
   font-size: 17px;
 
-  /* LINE SPACING
-     Increase for more vertical space between lines.
-     Decrease for tighter paragraph spacing. */
-
+  /* Increase for more space between lines. */
   line-height: 1.15;
-
-  /* JUSTIFICATION
-     Justify aligns both the left and right edges.
-     Alternatives: left, center, or right. */
 
   text-align: justify;
   text-justify: inter-word;
@@ -243,65 +155,38 @@ body {
 
 
 /* =========================================================
-   7. COLORED UNDERLINES IN THE INTRODUCTORY PARAGRAPH
-
-   These styles apply ONLY to the two highlighted phrases
-   inside the introductory paragraph.
-
-   They do NOT affect the category key labels above.
+   7. COLORED UNDERLINES IN THE PARAGRAPH
+   These do not affect the category key labels.
    ========================================================= */
-
-/* GEOSCIENCE EDUCATION UNDERLINE */
 
 .intro .geo-highlight {
   text-decoration: underline;
-
-  /* Automatically matches the Geoscience Education circle. */
   text-decoration-color: var(--geo-color);
-
-  /* Increase for a thicker underline. */
   text-decoration-thickness: 2px;
-
-  /* Increase to move the underline farther below the text.
-     Decrease to bring it closer to the text. */
-
   text-underline-offset: 4px;
 }
 
-/* CERAMIC SCIENCES UNDERLINE */
-
 .intro .clay-highlight {
   text-decoration: underline;
-
-  /* Automatically matches the Ceramic Sciences circle. */
   text-decoration-color: var(--clay-color);
-
-  /* Increase for a thicker underline. */
   text-decoration-thickness: 2px;
-
-  /* Controls the distance between text and underline. */
   text-underline-offset: 4px;
 }
 
 
 /* =========================================================
    8. RIGHT COLUMN: PROJECTS AREA
-   Controls the vertical divider, label, and project layout.
    ========================================================= */
 
 .projects {
   display: grid;
 
-  /* FIRST COLUMN = vertical Projects label and divider.
-     SECOND COLUMN = the three project rectangles.
-
-     Increase 44px to give the vertical label more room. */
+  /* First column = vertical label.
+     Second column = project boxes. */
 
   grid-template-columns: 44px 1fr;
 
-  /* Distance between the divider and project rectangles. */
   column-gap: 25px;
-
   align-items: stretch;
   min-height: 630px;
 }
@@ -313,40 +198,20 @@ body {
 
 .projects-label {
   position: relative;
-
   display: flex;
   justify-content: center;
   align-items: flex-start;
-
-  /* VERTICAL DIVIDER
-     First value = thickness.
-     solid = line style.
-     Last value = line color. */
-
   border-right: 2px solid #211d1b;
 }
 
 .projects-label span {
   position: absolute;
-
-  /* Position of the vertical word relative to divider. */
   top: 0;
   right: 9px;
-
-  /* White background keeps the label visually distinct
-     from the vertical divider. */
-
   background: white;
-
-  /* Space below the label. */
   padding-bottom: 12px;
-
-  /* Size of the word "Projects". */
   font-size: 27px;
-
   font-weight: normal;
-
-  /* Makes the word vertical and reverses its orientation. */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
@@ -354,134 +219,156 @@ body {
 
 /* =========================================================
    10. PROJECT RECTANGLES
-   Controls the three outlined project areas.
    ========================================================= */
 
-/* ARRANGEMENT OF PROJECT RECTANGLES */
+/* PROJECT GRID
+   Controls the number of columns and the space between boxes. */
 
 .project-grid {
   display: grid;
 
-  /* Number of columns:
-     repeat(3, ...) = three equal-width rectangles.
-     Change 3 to 2 for two columns or 4 for four columns. */
-
+  /* Three equal-width project boxes. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
-  /* Space between rectangles.
-     Increase for more separation. */
-
+  /* Space between project boxes. */
   gap: 25px;
 
   align-items: start;
 }
 
-/* INDIVIDUAL PROJECT RECTANGLE */
+
+/* INDIVIDUAL PROJECT BOX */
 
 .project {
-  display: block;
   width: 100%;
 
-  /* RECTANGLE PROPORTIONS
-     0.685 creates a tall portrait rectangle.
+  /* BOX PROPORTIONS
      Smaller value = taller and narrower.
-     Larger value = shorter and wider.
-     For example, try 0.8 for a wider rectangle. */
+     Larger value = shorter and wider. */
 
   aspect-ratio: 0.685;
 
-  /* BORDER
-     First value = thickness.
-     Last value = color. */
+  /* Border thickness and color. */
+  border: 1px solid #211d1b;
 
-  border: 2px solid #211d1b;
+  /* INTERNAL SPACING
+     Increase to move content farther from the edges.
+     Decrease to bring content closer to the edges. */
 
-  /* Keeps images inside the rectangle boundaries. */
+  padding: 13px;
+
+  /* Arrange title, image, and view link vertically. */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  color: #211d1b;
+  text-decoration: none;
   overflow: hidden;
 }
 
-/* IMAGES INSIDE PROJECT RECTANGLES */
+
+/* PROJECT TITLE
+   Positioned at the upper-left corner of each box. */
+
+.project-title {
+  font-family: "Times New Roman", serif;
+
+  /* Change this to adjust title size. */
+  font-size: 18px;
+
+  line-height: 1.15;
+  text-align: left;
+}
+
+
+/* PROJECT IMAGE
+   Centered horizontally and vertically in the space
+   between the title and the view link. */
 
 .project img {
   display: block;
-  width: 50%;
-  height: 50%;
-  object-fit: none;
 
-  /* Black and white images */
+  /* IMAGE SIZE
+     Reduce these percentages to make images smaller.
+     Increase them to make images larger. */
+
+  width: 72%;
+  height: 55%;
+
+  /* Shows the entire image without cropping. */
+  object-fit: contain;
+
+  /* Black-and-white treatment. */
   filter: grayscale(100%);
+
+  /* Centers the image horizontally. */
+  align-self: center;
 }
 
-  /* Crops image to fill the rectangle without distortion.
-     Change to contain if you want the entire image visible. */
 
-  object-fit: cover;
-}
+/* VIEW LINK
+   Positioned at the bottom-left of each box. */
 
-/* PROJECT BOX CONTENT */
-
-.project {
-  display: flex;
-  flex-direction: column;
-  color: #211d1b;
-  text-decoration: none;
-}
-
-/* Image occupies the upper portion of the box */
-
-.project img {
-  width: 100%;
-  height: 65%;
-  object-fit: cover;
-}
-
-/* Text beneath the image */
-
-.project-info {
-  padding: 12px;
+.project-view {
   font-family: "Times New Roman", serif;
+  font-size: 15px;
+  text-align: left;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.project-title {
-  font-size: 18px;
-  margin-bottom: 6px;
+
+/* OPTIONAL HOVER EFFECT
+   Uncomment these rules if you want the image to
+   become slightly darker when the cursor is over it. */
+
+/*
+.project img {
+  transition: opacity 0.25s ease;
 }
 
-.project-date {
-  font-size: 13px;
-  color: #777;
+.project:hover img {
+  opacity: 0.75;
 }
+*/
+
 
 /* =========================================================
    11. SMALL SCREEN SETTINGS
-   These adjustments apply when the browser window is
-   narrower than 750px.
    ========================================================= */
 
 @media (max-width: 750px) {
-
-  /* Prevents the desktop layout from becoming too compressed.
-     Remove min-width if you want to develop a fully responsive
-     mobile layout instead. */
 
   body {
     min-width: 700px;
   }
 
-  /* Smaller heading on narrower screens. */
   .heading {
     font-size: 56px;
   }
 
-  /* Adjusts the relative column widths. */
   .content {
     grid-template-columns: 28% 1fr;
     gap: 3%;
   }
 
-  /* Reduces gaps between project rectangles. */
   .project-grid {
     gap: 14px;
+  }
+
+  /* Slightly smaller internal spacing on narrow screens. */
+  .project {
+    padding: 9px;
+  }
+
+  .project-title {
+    font-size: 16px;
+  }
+
+  .project-view {
+    font-size: 14px;
   }
 }
 
@@ -493,8 +380,6 @@ body {
 
 <!-- =======================================================
      12. PAGE CONTENT
-     The HTML below determines the actual text, links,
-     images, and order of elements on the page.
      ======================================================= -->
 
 <h1 class="heading">Research</h1>
@@ -505,13 +390,9 @@ body {
 
   <aside class="legend">
 
-    <!-- Horizontal rule above category key. -->
     <div class="legend-line"></div>
 
-
-    <!-- CATEGORY KEY
-         Change the text inside category-label to rename
-         either category. The colors are controlled in :root. -->
+    <!-- CATEGORY KEY -->
 
     <div class="categories">
 
@@ -528,13 +409,7 @@ body {
     </div>
 
 
-    <!-- INTRODUCTORY PARAGRAPH
-         Edit the wording directly here.
-
-         The geo-highlight and clay-highlight spans identify
-         the phrases that receive the colored underlines.
-         Keep the span tags around the corresponding words
-         if you want the underlines to remain. -->
+    <!-- INTRODUCTORY PARAGRAPH -->
 
     <div class="intro">
 
@@ -554,62 +429,71 @@ body {
 
   <section class="projects">
 
-    <!-- Vertical label and divider. -->
+    <!-- VERTICAL LABEL AND DIVIDER -->
+
     <div class="projects-label">
       <span>Projects</span>
     </div>
 
 
-    <!-- PROJECT GRID
-         Each rectangle is an ordinary hyperlink.
+    <!-- PROJECT GRID -->
 
-         Change href to the destination page.
-         To add an image:
-         1. Remove the HTML comment around the img element.
-         2. Change the image filename to your own.
-         3. Change alt to describe the image. -->
+    <div class="project-grid">
 
-<div class="project-grid">
+      <!-- GEOSCIENCE EDUCATION -->
 
-  <!-- GEOSCIENCE EDUCATION -->
+      <a class="project" href="geology.html">
 
-  <a class="project" href="geology.html">
-    <img src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
-         alt="Geology and Art">
+        <div class="project-title">
+          Geology and Art
+        </div>
 
-    <div class="project-info">
-      <div class="project-title">Geology and Art</div>
-      <div class="project-date">Aug–Oct 2026</div>
+        <img
+          src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
+          alt="Geology and Art"
+        >
+
+        <div class="project-view">view →</div>
+
+      </a>
+
+
+      <!-- NORTHFIELD BRICKS -->
+
+      <a class="project" href="geology.html">
+
+        <div class="project-title">
+          Northfield Bricks
+        </div>
+
+        <img
+          src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
+          alt="Historic Northfield brickyard"
+        >
+
+        <div class="project-view">view →</div>
+
+      </a>
+
+
+      <!-- CERAMIC THESIS -->
+
+      <a class="project" href="geology.html">
+
+        <div class="project-title">
+          A Pumice-Fluxed Midrange Clay Body
+        </div>
+
+        <img
+          src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
+          alt="Backscattered electron image of ceramic material"
+        >
+
+        <div class="project-view">view →</div>
+
+      </a>
+
     </div>
-  </a>
-
-
-  <!-- NORTHFIELD BRICKS -->
-
-  <a class="project" href="geology.html">
-    <img src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
-         alt="Historic Northfield brickyard">
-
-    <div class="project-info">
-      <div class="project-title">Northfield Bricks</div>
-      <div class="project-date">Sep 2026–Present</div>
-    </div>
-  </a>
-
-
-  <!-- CERAMIC THESIS -->
-
-  <a class="project" href="geology.html">
-    <img src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
-         alt="Backscattered electron image of ceramic material">
-
-    <div class="project-info">
-      <div class="project-title">A Pumice-Fluxed Midrange Clay Body</div>
-      <div class="project-date">Sep 2025–Jun 2026</div>
-    </div>
-  </a>
-
-</div>
 
   </section>
 
@@ -617,3 +501,4 @@ body {
 
 </body>
 </html>
+
