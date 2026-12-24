@@ -148,7 +148,6 @@ body {
 
   /* Increase for more space between lines. */
   line-height: 1.15;
-
   text-align: justify;
   text-justify: inter-word;
 }
@@ -185,7 +184,6 @@ body {
      Second column = project boxes. */
 
   grid-template-columns: 44px 1fr;
-
   column-gap: 25px;
   align-items: stretch;
   min-height: 630px;
@@ -251,18 +249,31 @@ body {
   /* Border thickness and color. */
   border: 1px solid #211d1b;
 
+  /* Two-column layout:
+     First column = project content.
+     Second column = date. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+
+  overflow: hidden;
+}
+
+
+/* PROJECT CONTENT
+   Holds the title, image, and view link. */
+
+.project-content {
+  min-width: 0;
+
   /* INTERNAL SPACING
      Increase to move content farther from the edges.
      Decrease to bring content closer to the edges. */
 
   padding: 13px;
 
-  /* Arrange title, image, and view link vertically. */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
-  overflow: hidden;
 }
 
 
@@ -274,9 +285,7 @@ body {
   font-size: 18px;
   line-height: 1.15;
   text-align: left;
-
-  /* Leave room for the vertical date on the right. */
-  padding-right: 15px;
+  color: #211d1b;
 }
 
 
@@ -321,32 +330,32 @@ body {
 }
 
 
-/* VERTICAL DATE
-   Positioned along the right-hand border of each box.
-   Uses the same vertical orientation as "Projects". */
+/* =========================================================
+   PROJECT DATE COLUMN
+   The date is integrated into the project box itself.
+   The outer project border forms the right edge.
+   ========================================================= */
 
 .project-date {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
-  width: 30px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
+  /* Vertical orientation. */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 
-  font-family: inherit;
-  font-size: 18px; /* match .project-title */
-  color: inherit;
+  /* Match the project title. */
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
   font-weight: normal;
+  color: #211d1b;
 
-  border-left: 1px solid #777;
-  border-right: 1px solid #777;
   white-space: nowrap;
+
+  /* One dividing line between content and date.
+     The project border forms the opposite edge. */
+  border-left: 1px solid #211d1b;
 }
 
 
@@ -374,7 +383,7 @@ body {
   }
 
   /* Slightly smaller internal spacing on narrow screens. */
-  .project {
+  .project-content {
     padding: 9px;
   }
 
@@ -382,14 +391,12 @@ body {
     font-size: 16px;
   }
 
-  .project-view {
-    font-size: 14px;
+  .project-date {
+    font-size: 16px;
   }
 
-  .project-date {
-    font-size: 11px;
-    right: 4px;
-    top: 9px;
+  .project-view {
+    font-size: 14px;
   }
 }
 
@@ -414,7 +421,6 @@ body {
     <div class="legend-line"></div>
 
     <!-- CATEGORY KEY -->
-
     <div class="categories">
 
       <div class="category geo">
@@ -433,7 +439,6 @@ body {
     <!-- INTRODUCTORY PARAGRAPH -->
 
     <div class="intro">
-
       While I expect much of my future work to focus on sedimentology,
       I have longstanding interests in
       <span class="geo-highlight">geoscience education</span>
@@ -456,7 +461,6 @@ body {
       <span>Projects</span>
     </div>
 
-
     <!-- PROJECT GRID -->
 
     <div class="project-grid">
@@ -465,18 +469,22 @@ body {
 
       <div class="project">
 
-        <div class="project-title">
-          GEOL 140: Geology and Art
+        <div class="project-content">
+
+          <div class="project-title">
+            GEOL 140: Geology and Art
+          </div>
+
+          <img
+            src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
+            alt="Geology and Art"
+          >
+
+          <a class="project-view" href="geology.html">view →</a>
+
         </div>
 
         <div class="project-date">Aug–Oct 2026</div>
-
-        <img
-          src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
-          alt="Geology and Art"
-        >
-
-        <a class="project-view" href="geology.html">view →</a>
 
       </div>
 
@@ -485,18 +493,22 @@ body {
 
       <div class="project">
 
-        <div class="project-title">
-          Northfield Bricks
+        <div class="project-content">
+
+          <div class="project-title">
+            Northfield Bricks
+          </div>
+
+          <img
+            src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
+            alt="Historic Northfield brickyard"
+          >
+
+          <a class="project-view" href="geology.html">view →</a>
+
         </div>
 
         <div class="project-date">Sep 2026–Present</div>
-
-        <img
-          src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
-          alt="Historic Northfield brickyard"
-        >
-
-        <a class="project-view" href="geology.html">view →</a>
 
       </div>
 
@@ -505,18 +517,22 @@ body {
 
       <div class="project">
 
-        <div class="project-title">
-          A Pumice-Fluxed Midrange Clay Body
+        <div class="project-content">
+
+          <div class="project-title">
+            A Pumice-Fluxed Midrange Clay Body
+          </div>
+
+          <img
+            src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
+            alt="Backscattered electron image of ceramic material"
+          >
+
+          <a class="project-view" href="geology.html">view →</a>
+
         </div>
 
         <div class="project-date">Sep 2025–Jun 2026</div>
-
-        <img
-          src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
-          alt="Backscattered electron image of ceramic material"
-        >
-
-        <a class="project-view" href="geology.html">view →</a>
 
       </div>
 
