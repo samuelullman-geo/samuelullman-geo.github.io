@@ -249,11 +249,9 @@ body {
   /* Border thickness and color. */
   border: 1px solid #211d1b;
 
-  /* Two-column layout:
-     First column = project content.
-     Second column = date. */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px;
+  /* Original single-column project layout. */
+  display: flex;
+  flex-direction: column;
 
   overflow: hidden;
 }
@@ -264,6 +262,7 @@ body {
 
 .project-content {
   min-width: 0;
+  height: 100%;
 
   /* INTERNAL SPACING
      Increase to move content farther from the edges.
@@ -281,6 +280,8 @@ body {
    Positioned at the upper-left corner of each box. */
 
 .project-title {
+  padding-right: 15px;
+
   font-family: "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.15;
@@ -331,31 +332,29 @@ body {
 
 
 /* =========================================================
-   PROJECT DATE COLUMN
-   The date is integrated into the project box itself.
-   The outer project border forms the right edge.
+   PROJECT DATES
+   Vertically positioned along the right side of each box.
+   No additional rectangle or dividing line.
    ========================================================= */
 
 .project-date {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+
+  /* Distance from the top and right edges of the box. */
+  top: 13px;
+  right: 5px;
 
   /* Vertical orientation. */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 
-  /* Match the project title. */
+  /* Match the project title's typography. */
   font-family: "Times New Roman", Times, serif;
   font-size: 18px;
   font-weight: normal;
   color: #211d1b;
 
   white-space: nowrap;
-
-  /* One dividing line between content and date.
-     The project border forms the opposite edge. */
-  border-left: 1px solid #211d1b;
 }
 
 
@@ -393,6 +392,8 @@ body {
 
   .project-date {
     font-size: 16px;
+    top: 9px;
+    right: 4px;
   }
 
   .project-view {
