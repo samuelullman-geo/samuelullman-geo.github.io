@@ -327,21 +327,25 @@ body {
 
 .project-date {
   position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 30px;
 
-  /* Distance from the top and right edges. */
-  top: 13px;
-  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  /* Vertical text orientation. */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 
-  /* Date appearance. */
-  font-family: "Times New Roman", serif;
-  font-size: 12px;
-  color: #777;
+  font-family: inherit;
+  font-size: 18px; /* match .project-title */
+  color: inherit;
+  font-weight: normal;
 
-  /* Prevents the date from wrapping. */
+  border-left: 1px solid #777;
+  border-right: 1px solid #777;
   white-space: nowrap;
 }
 
