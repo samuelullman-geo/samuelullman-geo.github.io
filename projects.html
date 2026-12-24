@@ -221,8 +221,7 @@ body {
    10. PROJECT RECTANGLES
    ========================================================= */
 
-/* PROJECT GRID
-   Controls the number of columns and the space between boxes. */
+/* PROJECT GRID */
 
 .project-grid {
   display: grid;
@@ -240,6 +239,7 @@ body {
 /* INDIVIDUAL PROJECT BOX */
 
 .project {
+  position: relative;
   width: 100%;
 
   /* BOX PROPORTIONS
@@ -262,8 +262,6 @@ body {
   flex-direction: column;
   justify-content: space-between;
 
-  color: #211d1b;
-  text-decoration: none;
   overflow: hidden;
 }
 
@@ -273,25 +271,23 @@ body {
 
 .project-title {
   font-family: "Times New Roman", serif;
-
-  /* Change this to adjust title size. */
   font-size: 18px;
-
   line-height: 1.15;
   text-align: left;
+
+  /* Leave room for the vertical date on the right. */
+  padding-right: 15px;
 }
 
 
 /* PROJECT IMAGE
-   Centered horizontally and vertically in the space
-   between the title and the view link. */
+   Centered horizontally in the available box space. */
 
 .project img {
   display: block;
 
   /* IMAGE SIZE
-     Reduce these percentages to make images smaller.
-     Increase them to make images larger. */
+     Reduce these percentages to make images smaller. */
 
   width: 72%;
   height: 55%;
@@ -308,31 +304,46 @@ body {
 
 
 /* VIEW LINK
-   Positioned at the bottom-left of each box. */
+   Only this element is clickable.
+   Change the blue value if you want a different link color. */
 
 .project-view {
+  display: inline-block;
+  width: fit-content;
+
   font-family: "Times New Roman", serif;
   font-size: 15px;
-  text-align: left;
+
+  color: #0000EE;
 
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 
-/* OPTIONAL HOVER EFFECT
-   Uncomment these rules if you want the image to
-   become slightly darker when the cursor is over it. */
+/* VERTICAL DATE
+   Positioned along the right-hand border of each box.
+   Uses the same vertical orientation as "Projects". */
 
-/*
-.project img {
-  transition: opacity 0.25s ease;
-}
+.project-date {
+  position: absolute;
 
-.project:hover img {
-  opacity: 0.75;
+  /* Distance from the top and right edges. */
+  top: 13px;
+  right: 5px;
+
+  /* Vertical text orientation. */
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  /* Date appearance. */
+  font-family: "Times New Roman", serif;
+  font-size: 12px;
+  color: #777;
+
+  /* Prevents the date from wrapping. */
+  white-space: nowrap;
 }
-*/
 
 
 /* =========================================================
@@ -369,6 +380,12 @@ body {
 
   .project-view {
     font-size: 14px;
+  }
+
+  .project-date {
+    font-size: 11px;
+    right: 4px;
+    top: 9px;
   }
 }
 
@@ -442,56 +459,62 @@ body {
 
       <!-- GEOSCIENCE EDUCATION -->
 
-      <a class="project" href="geology.html">
+      <div class="project">
 
         <div class="project-title">
-          	GEOL 140: Geology and Art
+          GEOL 140: Geology and Art
         </div>
+
+        <div class="project-date">Aug–Oct 2026</div>
 
         <img
           src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
           alt="Geology and Art"
         >
 
-        <div class="project-view">view →</div>
+        <a class="project-view" href="geology.html">view →</a>
 
-      </a>
+      </div>
 
 
       <!-- NORTHFIELD BRICKS -->
 
-      <a class="project" href="geology.html">
+      <div class="project">
 
         <div class="project-title">
           Northfield Bricks
         </div>
+
+        <div class="project-date">Sep 2026–Present</div>
 
         <img
           src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
           alt="Historic Northfield brickyard"
         >
 
-        <div class="project-view">view →</div>
+        <a class="project-view" href="geology.html">view →</a>
 
-      </a>
+      </div>
 
 
       <!-- CERAMIC THESIS -->
 
-      <a class="project" href="geology.html">
+      <div class="project">
 
         <div class="project-title">
           A Pumice-Fluxed Midrange Clay Body
         </div>
+
+        <div class="project-date">Sep 2025–Jun 2026</div>
 
         <img
           src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
           alt="Backscattered electron image of ceramic material"
         >
 
-        <div class="project-view">view →</div>
+        <a class="project-view" href="geology.html">view →</a>
 
-      </a>
+      </div>
 
     </div>
 
@@ -501,4 +524,3 @@ body {
 
 </body>
 </html>
-
