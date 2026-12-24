@@ -7,53 +7,103 @@
 <title>Research — Sam Ullman</title>
 
 <style>
+
+/* =====================================================
+   GLOBAL SETTINGS
+   ===================================================== */
+
 * {
   box-sizing: border-box;
 }
 
+/* CATEGORY COLORS
+   Change these hex values to change the colors everywhere.
+   The circles and underlines automatically use these values. */
+
+:root {
+  --geo-color: #FF616B;   /* Geoscience Education */
+  --clay-color: #008E88;  /* Ceramic Sciences */
+}
+
 body {
   margin: 0;
+
+  /* Page margins: increase 4.2% to narrow the content area */
   padding: 32px 4.2%;
+
   background: white;
   color: #211d1b;
+
+  /* Change the font here */
   font-family: "Arial Narrow", "Times New Roman", serif;
 }
 
-/* Heading */
+
+/* =====================================================
+   PAGE HEADING
+   ===================================================== */
 
 .heading {
+  /* Left position and space below heading */
   margin: 0 0 65px 5.8%;
+
+  /* Change heading size here */
   font-size: 68px;
+
   font-weight: normal;
+
+  /* Negative values bring letters closer together */
   letter-spacing: -1.5px;
 }
 
-/* Main composition */
+
+/* =====================================================
+   MAIN PAGE LAYOUT
+   ===================================================== */
 
 .content {
   display: grid;
-  grid-template-columns: 24% 1fr;
+
+  /* LEFT COLUMN / RIGHT COLUMN
+     First value controls the left column width.
+     Increase 28% to give the introductory text more room.
+     The second column takes up the remaining space. */
+
+  grid-template-columns: 28% 1fr;
+
+  /* Space between left and right columns */
   column-gap: 5%;
+
   min-height: 630px;
 }
 
-/* Legend */
+
+/* =====================================================
+   LEFT SIDE: CATEGORY KEY
+   ===================================================== */
 
 .legend {
+  /* Indentation from the left edge of the page */
   padding-left: 5.8%;
 }
 
+/* Horizontal line above category markers */
+
 .legend-line {
-  width: 83%;
-  height: 2px;
+  width: 83%;       /* Increase to make the line longer */
+  height: 2px;      /* Increase to make the line thicker */
   background: #211d1b;
-  margin-bottom: 15px;
+  margin-bottom: 15px;  /* Space below the line */
 }
+
+/* Category marker arrangement */
 
 .categories {
   display: flex;
-  gap: 24px;
+  gap: 24px;  /* Space between the two category markers */
 }
+
+/* Individual category marker */
 
 .category {
   position: relative;
@@ -62,99 +112,223 @@ body {
   flex-shrink: 0;
 }
 
+/* Colored circles */
+
 .circle {
-  width: 44px;
+  width: 44px;      /* Circle diameter */
   height: 44px;
   border-radius: 50%;
 }
 
+/* Each circle takes its color from :root */
+
 .geo .circle {
-  background: #FF616B;
+  background: var(--geo-color);
 }
 
 .clay .circle {
-  background: #008E88;
+  background: var(--clay-color);
 }
+
+
+/* =====================================================
+   CATEGORY LABELS
+   ===================================================== */
 
 .category-label {
   position: absolute;
+
+  /* Position relative to the circle */
   top: 52px;
   left: 5px;
+
   white-space: nowrap;
+
+  /* Change label size here */
   font-size: 19px;
+
+  /* Change angle here: 55deg, 45deg, 60deg, etc. */
   transform: rotate(55deg);
+
+  /* Controls the point around which the label rotates */
   transform-origin: top left;
 }
 
-/* Intro text area */
-  
- .intro {
+
+/* =====================================================
+   COLORED UNDERLINES
+   ===================================================== */
+
+/* Shared underline settings */
+
+.category-label::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+
+  /* Increase negative value to move line farther below text */
+  bottom: -5px;
+
+  /* 100% makes the line match the label's text width */
   width: 100%;
-  margin-top: 250px;
+
+  /* Change underline thickness here */
+  height: 2px;
+}
+
+/* Underlines automatically match their respective circles */
+
+.geo .category-label::after {
+  background: var(--geo-color);
+}
+
+.clay .category-label::after {
+  background: var(--clay-color);
+}
+
+
+/* =====================================================
+   INTRODUCTORY PARAGRAPH
+   ===================================================== */
+
+.intro {
+  /* Width of the paragraph within the left column */
+  width: 100%;
+
+  /* Distance below the category markers
+     Increase to move paragraph down; decrease to move it up. */
+  margin-top: 230px;
+
+  /* Paragraph font */
   font-family: "Times New Roman", serif;
+
+  /* Change text size here */
   font-size: 17px;
+
+  /* Vertical spacing between lines */
   line-height: 1.45;
+
+  /* Justifies both left and right edges */
   text-align: justify;
   text-justify: inter-word;
 }
-  
-/* Projects area */
+
+
+/* =====================================================
+   RIGHT SIDE: PROJECTS
+   ===================================================== */
 
 .projects {
   display: grid;
+
+  /* First column is the vertical Projects label.
+     Second column contains the project rectangles. */
+
   grid-template-columns: 44px 1fr;
+
+  /* Space between vertical divider and project rectangles */
   column-gap: 25px;
+
   align-items: stretch;
   min-height: 630px;
 }
 
+
+/* =====================================================
+   VERTICAL PROJECTS LABEL AND DIVIDER
+   ===================================================== */
+
 .projects-label {
   position: relative;
+
   display: flex;
   justify-content: center;
   align-items: flex-start;
+
+  /* Divider thickness and color */
   border-right: 2px solid #211d1b;
 }
 
 .projects-label span {
   position: absolute;
+
   top: 0;
   right: 9px;
+
+  /* White background separates text from divider */
   background: white;
+
+  /* Space below the label */
   padding-bottom: 12px;
+
+  /* Change vertical label size here */
   font-size: 27px;
+
   font-weight: normal;
+
+  /* Makes text vertical */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
 
-/* Project rectangles */
+
+/* =====================================================
+   PROJECT RECTANGLES
+   ===================================================== */
+
+/* Arrangement of the three project areas */
 
 .project-grid {
   display: grid;
+
+  /* Change repeat(3, ...) to repeat(2, ...) for two columns */
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  /* Space between project rectangles */
   gap: 25px;
+
   align-items: start;
 }
+
+/* Individual project rectangle */
 
 .project {
   display: block;
   width: 100%;
+
+  /* Rectangle proportions:
+     0.685 = relatively tall portrait rectangle.
+     Smaller values make rectangles taller and narrower.
+     Larger values make them shorter and wider. */
+
   aspect-ratio: 0.685;
+
+  /* Border thickness and color */
   border: 2px solid #211d1b;
+
   overflow: hidden;
 }
+
+/* Images placed inside project rectangles */
 
 .project img {
   display: block;
   width: 100%;
   height: 100%;
+
+  /* Crops image to fill rectangle */
   object-fit: cover;
 }
 
-/* Small screens */
+
+/* =====================================================
+   SMALL SCREEN SETTINGS
+   ===================================================== */
 
 @media (max-width: 750px) {
+
+  /* Keeps the layout from compressing too much */
   body {
     min-width: 700px;
   }
@@ -164,7 +338,7 @@ body {
   }
 
   .content {
-    grid-template-columns: 24% 1fr;
+    grid-template-columns: 28% 1fr;
     gap: 3%;
   }
 
@@ -172,18 +346,28 @@ body {
     gap: 14px;
   }
 }
+
 </style>
 </head>
 
+
 <body>
+
+<!-- ===================================================
+     PAGE CONTENT
+     =================================================== -->
 
 <h1 class="heading">Research</h1>
 
 <main class="content">
 
+  <!-- LEFT COLUMN -->
+
   <aside class="legend">
 
     <div class="legend-line"></div>
+
+    <!-- CATEGORY KEY -->
 
     <div class="categories">
 
@@ -199,6 +383,10 @@ body {
 
     </div>
 
+    <!-- INTRODUCTORY PARAGRAPH
+         Edit the text directly below.
+         Its position and appearance are controlled by .intro above. -->
+
     <div class="intro">
       While I expect much of my future work to focus on sedimentology,
       I have longstanding interests in geoscience education and ceramic
@@ -206,6 +394,9 @@ body {
     </div>
 
   </aside>
+
+
+  <!-- RIGHT COLUMN: PROJECTS -->
 
   <section class="projects">
 
@@ -215,16 +406,27 @@ body {
 
     <div class="project-grid">
 
+      <!-- PROJECT 1
+           Change href to the destination page.
+           Uncomment the image line and change its filename
+           to display a project image. -->
+
       <a class="project" href="project-01.html">
-        <!-- <img src="images/project-01.jpg" alt=""> -->
+        <!-- <img src="images/project-01.jpg" alt="Project 1"> -->
       </a>
+
+
+      <!-- PROJECT 2 -->
 
       <a class="project" href="project-02.html">
-        <!-- <img src="images/project-02.jpg" alt=""> -->
+        <!-- <img src="images/project-02.jpg" alt="Project 2"> -->
       </a>
 
+
+      <!-- PROJECT 3 -->
+
       <a class="project" href="project-03.html">
-        <!-- <img src="images/project-03.jpg" alt=""> -->
+        <!-- <img src="images/project-03.jpg" alt="Project 3"> -->
       </a>
 
     </div>
