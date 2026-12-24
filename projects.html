@@ -413,6 +413,39 @@ body {
   object-fit: cover;
 }
 
+/* PROJECT BOX CONTENT */
+
+.project {
+  display: flex;
+  flex-direction: column;
+  color: #211d1b;
+  text-decoration: none;
+}
+
+/* Image occupies the upper portion of the box */
+
+.project img {
+  width: 100%;
+  height: 65%;
+  object-fit: cover;
+}
+
+/* Text beneath the image */
+
+.project-info {
+  padding: 12px;
+  font-family: "Times New Roman", serif;
+}
+
+.project-title {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.project-date {
+  font-size: 13px;
+  color: #777;
+}
 
 /* =========================================================
    11. SMALL SCREEN SETTINGS
@@ -531,29 +564,47 @@ body {
          2. Change the image filename to your own.
          3. Change alt to describe the image. -->
 
-    <div class="project-grid">
+<div class="project-grid">
 
-      <!-- PROJECT 1 -->
+  <!-- GEOSCIENCE EDUCATION -->
 
-      <a class="project" href="project-01.html">
-        <!-- <img src="images/project-01.jpg" alt="Project 1"> -->
-      </a>
+  <a class="project" href="geology.html">
+    <img src="https://samuelullman-geo.github.io/images/image%20%282%29.png"
+         alt="Geology and Art">
 
-
-      <!-- PROJECT 2 -->
-
-      <a class="project" href="project-02.html">
-        <!-- <img src="images/project-02.jpg" alt="Project 2"> -->
-      </a>
-
-
-      <!-- PROJECT 3 -->
-
-      <a class="project" href="project-03.html">
-        <!-- <img src="images/project-03.jpg" alt="Project 3"> -->
-      </a>
-
+    <div class="project-info">
+      <div class="project-title">Geology and Art</div>
+      <div class="project-date">Aug–Oct 2026</div>
     </div>
+  </a>
+
+
+  <!-- NORTHFIELD BRICKS -->
+
+  <a class="project" href="geology.html">
+    <img src="https://samuelullman-geo.github.io/images/NorthfieldBrickyard.jpg"
+         alt="Historic Northfield brickyard">
+
+    <div class="project-info">
+      <div class="project-title">Northfield Bricks</div>
+      <div class="project-date">Sep 2026–Present</div>
+    </div>
+  </a>
+
+
+  <!-- CERAMIC THESIS -->
+
+  <a class="project" href="geology.html">
+    <img src="https://samuelullman-geo.github.io/images/Electron%20Image%2010%20%28BSE%29.png"
+         alt="Backscattered electron image of ceramic material">
+
+    <div class="project-info">
+      <div class="project-title">A Pumice-Fluxed Midrange Clay Body</div>
+      <div class="project-date">Sep 2025–Jun 2026</div>
+    </div>
+  </a>
+
+</div>
 
   </section>
 
