@@ -16,18 +16,13 @@
   box-sizing: border-box;
 }
 
-/* CATEGORY COLORS
-   Change these values to update the circles and underlines. */
+/* CATEGORY COLORS */
 
 :root {
   --geo-color: #FF616B;
   --clay-color: #008E88;
 
-  /* SHARED LEFT ALIGNMENT
-     Used by both the Research heading and category key line.
-     The first value is the body's horizontal padding.
-     The second value is the legend's left inset. */
-
+  /* SHARED LEFT ALIGNMENT */
   --page-inset: 4.2%;
   --legend-inset: 5.8%;
 }
@@ -46,13 +41,13 @@ body {
    ========================================================= */
 
 .heading {
-  /* Align heading with the beginning of the category key line. */
-  margin: 35px 0 65px 0;
-  padding-left: calc(var(--page-inset) + (91.6% * 28% * var(--legend-inset) / 100%));
+  margin: 52px 0 65px 0;
+  padding-left: calc(28% * 5.8%);
 
   font-family: "Times New Roman", Times, serif;
   font-size: 68px;
   font-weight: normal;
+  font-variant: small-caps;
   letter-spacing: -1.5px;
 }
 
@@ -96,7 +91,8 @@ body {
   flex-shrink: 0;
 }
 
-/* Flat oval category markers. */
+
+/* FLAT OVAL CATEGORY MARKERS */
 
 .circle {
   width: 44px;
@@ -195,9 +191,12 @@ body {
   right: 9px;
   background: white;
   padding-bottom: 12px;
+
   font-family: "Times New Roman", Times, serif;
   font-size: 27px;
   font-weight: normal;
+  font-variant: small-caps;
+
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
@@ -206,6 +205,8 @@ body {
 /* =========================================================
    10. PROJECT RECTANGLES
    ========================================================= */
+
+/* PROJECT GRID */
 
 .project-grid {
   display: grid;
@@ -279,8 +280,7 @@ body {
 
 /* =========================================================
    PROJECT DATES
-   Vertically positioned along the right side of each box.
-   No additional rectangle or dividing line.
+   Original vertical positioning and regular typography.
    ========================================================= */
 
 .project-date {
@@ -291,7 +291,6 @@ body {
   transform: rotate(180deg);
   font-family: "Times New Roman", Times, serif;
   font-size: 18px;
-  font-variant: small-caps;
   font-weight: normal;
   color: #211d1b;
   white-space: nowrap;
@@ -361,6 +360,7 @@ body {
     <div class="legend-line"></div>
 
     <!-- CATEGORY KEY -->
+
     <div class="categories">
 
       <div class="category geo">
