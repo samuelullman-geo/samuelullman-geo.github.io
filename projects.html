@@ -52,13 +52,14 @@ body {
 
 .categories {
   display: flex;
-  gap: 16px;
+  gap: 24px;
 }
 
 .category {
   position: relative;
   width: 44px;
   height: 145px;
+  flex-shrink: 0;
 }
 
 .circle {
@@ -175,12 +176,12 @@ body {
     <div class="categories">
 
       <div class="category geo">
-        <div class="square"></div>
+        <div class="circle"></div>
         <span class="category-label">Geoscience Education</span>
       </div>
 
       <div class="category clay">
-        <div class="square"></div>
+        <div class="circle"></div>
         <span class="category-label">Ceramic Sciences</span>
       </div>
 
