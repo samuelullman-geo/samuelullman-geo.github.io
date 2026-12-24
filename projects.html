@@ -26,13 +26,7 @@
 
 body {
   margin: 0;
-
-  /* PAGE MARGINS
-     First value = top/bottom.
-     Second value = left/right. */
-
   padding: 32px 4.2%;
-
   background: white;
   color: #211d1b;
   font-family: "Arial Narrow", "Times New Roman", serif;
@@ -45,6 +39,7 @@ body {
 
 .heading {
   margin: 0 0 65px 5.8%;
+  font-family: "Times New Roman", Times, serif;
   font-size: 68px;
   font-weight: normal;
   letter-spacing: -1.5px;
@@ -57,15 +52,8 @@ body {
 
 .content {
   display: grid;
-
-  /* First value = left column width.
-     Second value = right column width. */
-
   grid-template-columns: 28% 1fr;
-
-  /* Space between the two columns. */
   column-gap: 5%;
-
   min-height: 630px;
 }
 
@@ -134,19 +122,12 @@ body {
    ========================================================= */
 
 .intro {
-  /* Width of paragraph.
-     Increase beyond 100% to extend toward the divider. */
-
   width: 100%;
-
-  /* Vertical and horizontal positioning. */
   margin-top: 230px;
   margin-left: 0px;
 
   font-family: "Times New Roman", serif;
   font-size: 17px;
-
-  /* Increase for more space between lines. */
   line-height: 1.15;
   text-align: justify;
   text-justify: inter-word;
@@ -155,7 +136,6 @@ body {
 
 /* =========================================================
    7. COLORED UNDERLINES IN THE PARAGRAPH
-   These do not affect the category key labels.
    ========================================================= */
 
 .intro .geo-highlight {
@@ -179,10 +159,6 @@ body {
 
 .projects {
   display: grid;
-
-  /* First column = vertical label.
-     Second column = project boxes. */
-
   grid-template-columns: 44px 1fr;
   column-gap: 25px;
   align-items: stretch;
@@ -199,7 +175,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  border-right: 2px solid #211d1b;
+  border-right: 1px solid #211d1b;
 }
 
 .projects-label span {
@@ -208,6 +184,7 @@ body {
   right: 9px;
   background: white;
   padding-bottom: 12px;
+  font-family: "Times New Roman", Times, serif;
   font-size: 27px;
   font-weight: normal;
   writing-mode: vertical-rl;
@@ -223,13 +200,8 @@ body {
 
 .project-grid {
   display: grid;
-
-  /* Three equal-width project boxes. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  /* Space between project boxes. */
   gap: 25px;
-
   align-items: start;
 }
 
@@ -239,49 +211,30 @@ body {
 .project {
   position: relative;
   width: 100%;
-
-  /* BOX PROPORTIONS
-     Smaller value = taller and narrower.
-     Larger value = shorter and wider. */
-
   aspect-ratio: 0.685;
-
-  /* Border thickness and color. */
   border: 1px solid #211d1b;
-
-  /* Original single-column project layout. */
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
 }
 
 
-/* PROJECT CONTENT
-   Holds the title, image, and view link. */
+/* PROJECT CONTENT */
 
 .project-content {
   min-width: 0;
   height: 100%;
-
-  /* INTERNAL SPACING
-     Increase to move content farther from the edges.
-     Decrease to bring content closer to the edges. */
-
   padding: 13px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 
-/* PROJECT TITLE
-   Positioned at the upper-left corner of each box. */
+/* PROJECT TITLE */
 
 .project-title {
   padding-right: 15px;
-
   font-family: "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.15;
@@ -290,42 +243,26 @@ body {
 }
 
 
-/* PROJECT IMAGE
-   Centered horizontally in the available box space. */
+/* PROJECT IMAGE */
 
 .project img {
   display: block;
-
-  /* IMAGE SIZE
-     Reduce these percentages to make images smaller. */
-
   width: 72%;
   height: 55%;
-
-  /* Shows the entire image without cropping. */
   object-fit: contain;
-
-  /* Black-and-white treatment. */
   filter: grayscale(100%);
-
-  /* Centers the image horizontally. */
   align-self: center;
 }
 
 
-/* VIEW LINK
-   Only this element is clickable.
-   Change the blue value if you want a different link color. */
+/* VIEW LINK */
 
 .project-view {
   display: inline-block;
   width: fit-content;
-
   font-family: "Times New Roman", serif;
   font-size: 15px;
-
   color: #0000EE;
-
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -339,21 +276,14 @@ body {
 
 .project-date {
   position: absolute;
-
-  /* Distance from the top and right edges of the box. */
   top: 13px;
   right: 5px;
-
-  /* Vertical orientation. */
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-
-  /* Match the project title's typography. */
   font-family: "Times New Roman", Times, serif;
   font-size: 18px;
   font-weight: normal;
   color: #211d1b;
-
   white-space: nowrap;
 }
 
@@ -381,7 +311,6 @@ body {
     gap: 14px;
   }
 
-  /* Slightly smaller internal spacing on narrow screens. */
   .project-content {
     padding: 9px;
   }
@@ -446,7 +375,6 @@ body {
       and
       <span class="clay-highlight">ceramic sciences</span>,
       and have worked on projects in both of those areas.
-
     </div>
 
   </aside>
