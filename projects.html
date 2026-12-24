@@ -13,51 +13,39 @@
 
 body {
   margin: 0;
-  background-color: #f8f6eb;
-  background-image:
-    linear-gradient(to right, #d4d3d0 1px, transparent 1px),
-    linear-gradient(to bottom, #d4d3d0 1px, transparent 1px);
-  background-size: 98px 98px;
+  padding: 32px 4.2%;
+  background: white;
   color: #211d1b;
   font-family: "Arial Narrow", "Times New Roman", serif;
-}
-
-/* Main frame */
-
-.page {
-  position: relative;
-  width: 91.5%;
-  height: calc(100vh - 64px);
-  min-height: 700px;
-  margin: 32px auto;
-  border: 3px solid #211d1b;
 }
 
 /* Heading */
 
 .heading {
-  position: absolute;
-  left: 5.8%;
-  top: 2.5%;
-  margin: 0;
-  font-family: "Arial Narrow", "Times New Roman", serif;
-  font-size: clamp(42px, 5.5vw, 68px);
+  margin: 0 0 65px 5.8%;
+  font-size: 68px;
   font-weight: normal;
   letter-spacing: -1.5px;
+}
+
+/* Main composition */
+
+.content {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  column-gap: 5%;
+  min-height: 630px;
 }
 
 /* Legend */
 
 .legend {
-  position: absolute;
-  left: 5.8%;
-  top: 23.1%;
-  width: 17.2%;
+  padding-left: 5.8%;
 }
 
 .legend-line {
-  width: 100%;
-  height: 3px;
+  width: 83%;
+  height: 2px;
   background: #211d1b;
   margin-bottom: 15px;
 }
@@ -65,7 +53,6 @@ body {
 .categories {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
 }
 
 .category {
@@ -77,17 +64,14 @@ body {
 .square {
   width: 44px;
   height: 44px;
-  border: 4px solid;
 }
 
 .geo .square {
-  border-color: #ed5551;
-  background: rgba(237, 85, 81, 0.10);
+  background: #ed5551;
 }
 
 .clay .square {
-  border-color: #39bd8c;
-  background: rgba(57, 189, 140, 0.10);
+  background: #39bd8c;
 }
 
 .category-label {
@@ -96,48 +80,54 @@ body {
   left: 5px;
   white-space: nowrap;
   font-size: 19px;
-  font-weight: bold;
   transform: rotate(55deg);
   transform-origin: top left;
 }
 
-/* Projects divider and label */
+/* Projects area */
+
+.projects {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 25px;
+  align-items: stretch;
+  min-height: 630px;
+}
 
 .projects-label {
-  position: absolute;
-  left: 30%;
-  top: 22%;
-  height: 73%;
-  width: 3px;
-  background: #211d1b;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  border-right: 2px solid #211d1b;
 }
 
 .projects-label span {
   position: absolute;
-  top: -2px;
-  left: -19px;
-  transform: rotate(180deg);
-  writing-mode: vertical-rl;
+  top: 0;
+  right: 9px;
+  background: white;
+  padding-bottom: 12px;
   font-size: 27px;
-  font-weight: bold;
+  font-weight: normal;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
-/* Three project spaces */
+/* Project rectangles */
 
 .project-grid {
-  position: absolute;
-  left: 34.6%;
-  top: 23.2%;
-  width: 62.8%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.7%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
 }
 
 .project {
+  display: block;
   width: 100%;
   aspect-ratio: 0.685;
-  border: 3px solid #211d1b;
+  border: 2px solid #211d1b;
   overflow: hidden;
 }
 
@@ -148,17 +138,24 @@ body {
   object-fit: cover;
 }
 
-/* Keep the composition intact on smaller screens */
+/* Small screens */
 
 @media (max-width: 750px) {
   body {
-    overflow-x: auto;
+    min-width: 700px;
   }
 
-  .page {
-    width: 1100px;
-    height: 850px;
-    margin: 20px;
+  .heading {
+    font-size: 56px;
+  }
+
+  .content {
+    grid-template-columns: 24% 1fr;
+    gap: 3%;
+  }
+
+  .project-grid {
+    gap: 14px;
   }
 }
 </style>
@@ -166,9 +163,9 @@ body {
 
 <body>
 
-<div class="page">
+<h1 class="heading">Research</h1>
 
-  <h1 class="heading">Research</h1>
+<main class="content">
 
   <aside class="legend">
 
@@ -189,28 +186,31 @@ body {
     </div>
   </aside>
 
-  <div class="projects-label">
-    <span>Projects</span>
-  </div>
+  <section class="projects">
 
-  <main class="project-grid">
-
-    <div class="project">
-      <!-- Project 1 image -->
+    <div class="projects-label">
+      <span>Projects</span>
     </div>
 
-    <div class="project">
-      <!-- Project 2 image -->
+    <div class="project-grid">
+
+      <a class="project" href="project-01.html">
+        <!-- <img src="images/project-01.jpg" alt=""> -->
+      </a>
+
+      <a class="project" href="project-02.html">
+        <!-- <img src="images/project-02.jpg" alt=""> -->
+      </a>
+
+      <a class="project" href="project-03.html">
+        <!-- <img src="images/project-03.jpg" alt=""> -->
+      </a>
+
     </div>
 
-    <div class="project">
-      <!-- Project 3 image -->
-    </div>
+  </section>
 
-  </main>
-
-</div>
+</main>
 
 </body>
 </html>
-
