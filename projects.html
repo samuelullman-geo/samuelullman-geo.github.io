@@ -16,13 +16,9 @@
   box-sizing: border-box;
 }
 
-/* CATEGORY COLORS */
-
 :root {
   --geo-color: #FF616B;
   --clay-color: #008E88;
-
-  /* SHARED LEFT ALIGNMENT */
   --page-inset: 4.2%;
   --legend-inset: 5.8%;
 }
@@ -32,7 +28,7 @@ body {
   padding: 32px var(--page-inset);
   background: white;
   color: #211d1b;
-  font-family: "Arial Narrow", "Times New Roman", serif;
+  font-family: "Times New Roman", Times, serif;
 }
 
 
@@ -42,12 +38,11 @@ body {
 
 .heading {
   margin: 52px 0 65px 0;
-  padding-left: calc(28% * 5.8%);
+  padding-left: 1.488vw;
 
   font-family: "Times New Roman", Times, serif;
   font-size: 68px;
   font-weight: normal;
-  font-variant: small-caps;
   letter-spacing: -1.5px;
 }
 
@@ -118,7 +113,9 @@ body {
   top: 32px;
   left: 32px;
   white-space: nowrap;
+  font-family: "Times New Roman", Times, serif;
   font-size: 19px;
+  font-weight: normal;
   transform: rotate(55deg);
   transform-origin: top left;
 }
@@ -131,10 +128,11 @@ body {
 .intro {
   width: 100%;
   margin-top: 230px;
-  margin-left: 0px;
+  margin-left: 0;
 
-  font-family: "Times New Roman", serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 17px;
+  font-weight: normal;
   line-height: 1.15;
   text-align: justify;
   text-justify: inter-word;
@@ -195,7 +193,6 @@ body {
   font-family: "Times New Roman", Times, serif;
   font-size: 27px;
   font-weight: normal;
-  font-variant: small-caps;
 
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -206,17 +203,12 @@ body {
    10. PROJECT RECTANGLES
    ========================================================= */
 
-/* PROJECT GRID */
-
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
   align-items: start;
 }
-
-
-/* INDIVIDUAL PROJECT BOX */
 
 .project {
   position: relative;
@@ -227,9 +219,6 @@ body {
   flex-direction: column;
   overflow: hidden;
 }
-
-
-/* PROJECT CONTENT */
 
 .project-content {
   min-width: 0;
@@ -245,8 +234,9 @@ body {
 
 .project-title {
   padding-right: 15px;
-  font-family: "Times New Roman", serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 18px;
+  font-weight: normal;
   line-height: 1.15;
   text-align: left;
   color: #211d1b;
@@ -270,8 +260,9 @@ body {
 .project-view {
   display: inline-block;
   width: fit-content;
-  font-family: "Times New Roman", serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 15px;
+  font-weight: normal;
   color: #0000EE;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -279,7 +270,7 @@ body {
 
 
 /* =========================================================
-   PROJECT DATES
+   11. PROJECT DATES
    Original vertical positioning and regular typography.
    ========================================================= */
 
@@ -298,7 +289,7 @@ body {
 
 
 /* =========================================================
-   11. SMALL SCREEN SETTINGS
+   12. SMALL SCREEN SETTINGS
    ========================================================= */
 
 @media (max-width: 750px) {
@@ -346,7 +337,7 @@ body {
 <body>
 
 <!-- =======================================================
-     12. PAGE CONTENT
+     13. PAGE CONTENT
      ======================================================= -->
 
 <h1 class="heading">Research</h1>
@@ -358,8 +349,6 @@ body {
   <aside class="legend">
 
     <div class="legend-line"></div>
-
-    <!-- CATEGORY KEY -->
 
     <div class="categories">
 
@@ -394,13 +383,9 @@ body {
 
   <section class="projects">
 
-    <!-- VERTICAL LABEL AND DIVIDER -->
-
     <div class="projects-label">
       <span>Projects</span>
     </div>
-
-    <!-- PROJECT GRID -->
 
     <div class="project-grid">
 
