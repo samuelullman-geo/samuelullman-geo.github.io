@@ -547,24 +547,25 @@
     </script>
 
     <script type="module">
-
+    
         import { createLiquidGlass } from "./liquid-glass/liquid-glass.js";
-
+    
         document.querySelectorAll(".nav-heading").forEach(heading => {
-
+    
             heading.setAttribute("data-lg-dark", "");
-
+    
             createLiquidGlass(heading, {
                 radius: 12,
-                rim: 1.3,
-                blur: 0.6,
-                saturate: 1.55,
+                rim: 2.4,
+                blur: 1.0,
+                saturate: 1.8,
                 reflect: true,
+                reflectStrength: 4.5,
                 promote: false
             });
-
+    
         });
-
+    
     </script>
 
 </body>
