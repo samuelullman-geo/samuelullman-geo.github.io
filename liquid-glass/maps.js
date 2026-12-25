@@ -190,7 +190,7 @@ export function sliceRect(slot, w, h, r, reach, ox = 0, oy = 0) {
      lip     the last few percent pull nearly the centre out to the rim,
              softly capped so lines do not snap into stubs */
 const REFR_BAND = 0.65;
-const REFR_DEPTH = 0.5;
+const REFR_DEPTH = 1;
 const REFR_LIP_BAND = 0.3;
 const REFR_LIP = 5;
 const REFR_LIP_POW = 5;
