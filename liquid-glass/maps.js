@@ -189,7 +189,7 @@ export function sliceRect(slot, w, h, r, reach, ox = 0, oy = 0) {
      bulge   a soft S-step to 0.49 R: the image folds, lines turn into loops
      lip     the last few percent pull nearly the centre out to the rim,
              softly capped so lines do not snap into stubs */
-const REFR_BAND = 0.39;
+const REFR_BAND = 0.65;
 const REFR_DEPTH = 0.5;
 const REFR_LIP_BAND = 0.3;
 const REFR_LIP = 5;
