@@ -153,10 +153,7 @@
             letter-spacing: -0.025em;
         }
 
-        .name .given {
-            font-style: normal;
-        }
-
+        .name .given,
         .name .family {
             font-style: normal;
         }
@@ -236,7 +233,7 @@
         }
 
         /* =================================================
-           INDIVIDUAL LIQUID GLASS HEADINGS
+           INDIVIDUAL REFRACTIVE GLASS HEADINGS
            ================================================= */
 
         .nav-heading {
@@ -255,38 +252,42 @@
 
             border-radius: 12px;
 
-            /* Highly transparent glass */
+            /* Subtle transparent surface */
 
-            background:
-                radial-gradient(
-                    ellipse at 50% 0%,
-                    rgba(255,255,255,0.16),
-                    transparent 75%
-                ),
-                linear-gradient(
-                    135deg,
-                    rgba(255,255,255,0.075),
-                    rgba(255,255,255,0.018) 55%,
-                    rgba(255,255,255,0.055)
-                );
+            background: rgba(255, 255, 255, 0.025);
 
-            -webkit-backdrop-filter:
-                blur(1.5px)
-                saturate(175%);
+            /* Fallback for browsers without SVG backdrop refraction */
 
-            backdrop-filter:
-                blur(1.5px)
-                saturate(175%);
+            -webkit-backdrop-filter: blur(0.6px) saturate(155%);
+            backdrop-filter: blur(0.6px) saturate(155%);
 
-            border: 1px solid rgba(255,255,255,0.24);
+            border: 1px solid rgba(255, 255, 255, 0.25);
 
             box-shadow:
-                0 3px 12px rgba(0,0,0,0.055),
-                inset 0 1px 1px rgba(255,255,255,0.45),
-                inset 0 -1px 1px rgba(255,255,255,0.10);
+                0 2px 8px rgba(0, 0, 0, 0.045),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.08);
         }
 
-        /* CURVED EDGE REFLECTION */
+        /*
+           CHROMIUM REFRACTION
+
+           This replaces ordinary blur with an SVG displacement
+           filter. The background is shifted near the glass edges,
+           producing a small lens-like distortion.
+        */
+
+        body.liquid-glass-ready .nav-heading {
+            -webkit-backdrop-filter:
+                url(#liquid-glass-filter)
+                saturate(160%);
+
+            backdrop-filter:
+                url(#liquid-glass-filter)
+                saturate(160%);
+        }
+
+        /* SURFACE REFLECTION */
 
         .nav-heading::before {
             content: "";
@@ -299,21 +300,21 @@
             background:
                 radial-gradient(
                     ellipse at 50% -15%,
-                    rgba(255,255,255,0.28),
-                    transparent 65%
+                    rgba(255, 255, 255, 0.19),
+                    transparent 68%
                 ),
                 linear-gradient(
                     110deg,
-                    rgba(255,255,255,0.15),
+                    rgba(255, 255, 255, 0.10),
                     transparent 32%,
                     transparent 75%,
-                    rgba(255,255,255,0.10)
+                    rgba(255, 255, 255, 0.07)
                 );
 
-            opacity: 0.85;
+            opacity: 0.8;
         }
 
-        /* INNER GLASS RIM */
+        /* INNER RIM */
 
         .nav-heading::after {
             content: "";
@@ -322,38 +323,26 @@
             border-radius: 10px;
             pointer-events: none;
 
-            border: 1px solid rgba(255,255,255,0.10);
+            border: 1px solid rgba(255, 255, 255, 0.11);
 
             box-shadow:
-                inset 0 1px 2px rgba(255,255,255,0.12);
+                inset 0 1px 2px rgba(255, 255, 255, 0.10);
         }
 
         /* LIGHT MODE GLASS */
 
         body.light-mode .nav-heading {
-            background:
-                radial-gradient(
-                    ellipse at 50% 0%,
-                    rgba(255,255,255,0.32),
-                    transparent 75%
-                ),
-                linear-gradient(
-                    135deg,
-                    rgba(255,255,255,0.18),
-                    rgba(255,255,255,0.055) 55%,
-                    rgba(255,255,255,0.13)
-                );
-
-            border-color: rgba(255,255,255,0.48);
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(255, 255, 255, 0.48);
 
             box-shadow:
-                0 3px 12px rgba(0,0,0,0.035),
-                inset 0 1px 1px rgba(255,255,255,0.65),
-                inset 0 -1px 1px rgba(255,255,255,0.15);
+                0 2px 8px rgba(0, 0, 0, 0.025),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.12);
         }
 
         body.light-mode .nav-heading::before {
-            opacity: 1;
+            opacity: 0.95;
         }
 
         /* NAVIGATION LINKS */
@@ -467,6 +456,45 @@
 
 <body>
 
+    <!-- SVG REFRACTION FILTER -->
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        style="position:fixed;width:0;height:0;overflow:hidden"
+    >
+        <defs>
+            <filter
+                id="liquid-glass-filter"
+                x="-15%"
+                y="-40%"
+                width="130%"
+                height="180%"
+                filterUnits="objectBoundingBox"
+                primitiveUnits="objectBoundingBox"
+                color-interpolation-filters="sRGB"
+            >
+                <feImage
+                    id="liquid-glass-map"
+                    x="0"
+                    y="0"
+                    width="1"
+                    height="1"
+                    preserveAspectRatio="none"
+                    result="displacement-map"
+                />
+
+                <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="displacement-map"
+                    scale="0.07"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                />
+            </filter>
+        </defs>
+    </svg>
+
     <div class="image-world" aria-hidden="true">
         <div class="image-base"></div>
         <div class="image-reveal"></div>
@@ -524,11 +552,162 @@
 
     <script>
 
+        /* =================================================
+           GENERATE THE REFRACTION MAP
+           ================================================= */
+
+        /*
+           The canvas creates a displacement map for the SVG filter.
+
+           Neutral gray (128) means no displacement.
+           The red and green channels encode horizontal and
+           vertical movement near the rounded edges.
+        */
+
+        (function createLiquidGlassMap() {
+
+            const mapElement = document.getElementById("liquid-glass-map");
+
+            if (!mapElement) return;
+
+            const canvas = document.createElement("canvas");
+
+            const width = 512;
+            const height = 128;
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d");
+
+            if (!context) return;
+
+            const imageData = context.createImageData(width, height);
+            const pixels = imageData.data;
+
+            const radius = 32;
+            const edgeBand = 24;
+            const maxDisplacement = 88;
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            function clamp(value, min, max) {
+                return Math.max(min, Math.min(max, value));
+            }
+
+            function smoothstep(value) {
+                value = clamp(value, 0, 1);
+                return value * value * (3 - 2 * value);
+            }
+
+            for (let y = 0; y < height; y++) {
+
+                for (let x = 0; x < width; x++) {
+
+                    const qx = Math.abs(x - centerX) -
+                        (width / 2 - radius);
+
+                    const qy = Math.abs(y - centerY) -
+                        (height / 2 - radius);
+
+                    const outsideX = Math.max(qx, 0);
+                    const outsideY = Math.max(qy, 0);
+
+                    const outsideDistance = Math.hypot(
+                        outsideX,
+                        outsideY
+                    );
+
+                    const signedDistance =
+                        outsideDistance +
+                        Math.min(Math.max(qx, qy), 0) -
+                        radius;
+
+                    const distance = -signedDistance;
+
+                    let normalX = 0;
+                    let normalY = 0;
+
+                    if (qx > 0 && qy > 0) {
+
+                        const length = Math.hypot(qx, qy);
+
+                        normalX = Math.sign(x - centerX) * qx / length;
+                        normalY = Math.sign(y - centerY) * qy / length;
+
+                    } else if (qx > qy) {
+
+                        normalX = Math.sign(x - centerX);
+
+                    } else {
+
+                        normalY = Math.sign(y - centerY);
+
+                    }
+
+                    const depth = clamp(distance / edgeBand, 0, 1);
+
+                    const strength =
+                        maxDisplacement * (1 - smoothstep(depth));
+
+                    /*
+                       Pull the sampled image slightly inward
+                       toward the center of the glass.
+                    */
+
+                    const displacementX = -normalX * strength;
+                    const displacementY = -normalY * strength;
+
+                    const index = (y * width + x) * 4;
+
+                    pixels[index] = clamp(
+                        128 + displacementX,
+                        0,
+                        255
+                    );
+
+                    pixels[index + 1] = clamp(
+                        128 + displacementY,
+                        0,
+                        255
+                    );
+
+                    pixels[index + 2] = 128;
+                    pixels[index + 3] = 255;
+                }
+            }
+
+            context.putImageData(imageData, 0, 0);
+
+            const imageUrl = canvas.toDataURL("image/png");
+
+            mapElement.setAttribute("href", imageUrl);
+
+            /*
+               Chromium supports SVG filters inside backdrop-filter.
+               Other browsers retain the ordinary blur fallback.
+            */
+
+            if (
+                "userAgentData" in navigator &&
+                CSS.supports(
+                    "backdrop-filter",
+                    "url(#liquid-glass-filter)"
+                )
+            ) {
+                document.body.classList.add("liquid-glass-ready");
+            }
+
+        })();
+
+
         /* LIGHT / DARK TOGGLE */
 
         const modeToggle = document.getElementById("modeToggle");
 
         modeToggle.addEventListener("click", function () {
+
             const isLight = document.body.classList.toggle("light-mode");
 
             modeToggle.textContent = isLight ? "Dark mode" : "Light mode";
@@ -537,6 +716,7 @@
                 "aria-label",
                 isLight ? "Switch to dark mode" : "Switch to light mode"
             );
+
         });
 
 
@@ -558,6 +738,7 @@
         );
 
         function animateReveal() {
+
             const easing = reduceMotion.matches ? 1 : 0.15;
 
             currentX += (targetX - currentX) * easing;
@@ -578,8 +759,11 @@
             );
 
             if (distance > 0.5) {
+
                 animationFrame = requestAnimationFrame(animateReveal);
+
             } else {
+
                 currentX = targetX;
                 currentY = targetY;
 
@@ -587,10 +771,12 @@
                 root.style.setProperty("--pointer-y", currentY + "px");
 
                 animationFrame = null;
+
             }
         }
 
         function updatePointer(event) {
+
             targetX = event.clientX;
             targetY = event.clientY;
 
@@ -618,12 +804,14 @@
         });
 
         window.addEventListener("resize", function () {
+
             targetX = Math.min(targetX, window.innerWidth);
             targetY = Math.min(targetY, window.innerHeight);
 
             if (!animationFrame) {
                 animationFrame = requestAnimationFrame(animateReveal);
             }
+
         });
 
     </script>
