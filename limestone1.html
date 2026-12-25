@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -252,8 +252,8 @@
             background: transparent;
             border: 0;
             box-shadow: none;
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
         }
 
         /* NAVIGATION LINKS */
@@ -547,13 +547,13 @@
     </script>
 
     <script type="module">
-    
+
         import { createLiquidGlass } from "./liquid-glass/liquid-glass.js";
-    
+
         document.querySelectorAll(".nav-heading").forEach(heading => {
-    
+
             heading.setAttribute("data-lg-dark", "");
-    
+
             createLiquidGlass(heading, {
                 radius: 12,
                 rim: 15,
@@ -563,10 +563,11 @@
                 reflectStrength: 8,
                 promote: false
             });
-    
+
         });
-    
+
     </script>
 
 </body>
 </html>
+```
