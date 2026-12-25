@@ -195,7 +195,7 @@ const REFR_LIP_BAND = 0.3;
 const REFR_LIP = 5;
 const REFR_LIP_POW = 5;
 /** Stretches the whole profile; 1 is the measured width. */
-const REFR_WIDTH = 1.1;
+const REFR_WIDTH = 1.5;
 const REFR_REACH = 1.5;
 /** Extra pull towards the long axis' centre, so straight pill edges bend
  *  visibly. Not measured: a circle has no straight edge. 0 turns it off. */
