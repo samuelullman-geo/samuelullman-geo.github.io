@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,7 +39,6 @@ body {
 .heading {
   margin: 80px 0 65px 0;
   padding-left: 1.488vw;
-
   font-family: "Times New Roman", Times, serif;
   font-size: 68px;
   font-weight: normal;
@@ -86,9 +85,6 @@ body {
   flex-shrink: 0;
 }
 
-
-/* FLAT OVAL CATEGORY MARKERS */
-
 .circle {
   width: 45px;
   height: 15px;
@@ -129,7 +125,6 @@ body {
   width: 100%;
   margin-top: 330px;
   margin-left: 0;
-
   font-family: "Times New Roman", Times, serif;
   font-size: 17px;
   font-weight: normal;
@@ -189,11 +184,9 @@ body {
   right: 9px;
   background: white;
   padding-bottom: 12px;
-
   font-family: "Times New Roman", Times, serif;
   font-size: 27px;
   font-weight: normal;
-
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
@@ -215,14 +208,16 @@ body {
   width: 100%;
   aspect-ratio: 0.685;
   border: 1px solid #211d1b;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
 }
 
+/* Keep the original title, image and link layout independent
+   of the blurb. */
+
 .project-content {
+  position: absolute;
+  inset: 0;
   min-width: 0;
-  height: 100%;
   padding: 13px;
   display: flex;
   flex-direction: column;
@@ -278,13 +273,13 @@ body {
   left: 13px;
   bottom: 38px;
   width: calc(100% - 48px);
-
   font-family: "Times New Roman", Times, serif;
   font-size: 14px;
   font-weight: normal;
   line-height: 1.25;
   color: #514B47;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 
@@ -381,10 +376,6 @@ body {
 
 <body>
 
-<!-- =======================================================
-     15. PAGE CONTENT
-     ======================================================= -->
-
 <h1 class="heading">Research</h1>
 
 <main class="content">
@@ -408,9 +399,6 @@ body {
       </div>
 
     </div>
-
-
-    <!-- INTRODUCTORY PARAGRAPH -->
 
     <div class="intro">
       While I expect much of my future work to focus on sedimentology,
@@ -513,7 +501,7 @@ body {
         <div class="project-date">Sep 2025–Jun 2026</div>
 
         <div class="project-blurb">
-           Can pumice help address shortages of domestic alkali ceramic fluxes? I investigate its potential to promote melt formation and densification at midrange temperatures. 
+          Can pumice help address shortages of domestic alkali ceramic fluxes? I investigate its potential to promote melt formation and densification at midrange temperatures.
         </div>
 
       </div>
@@ -526,3 +514,4 @@ body {
 
 </body>
 </html>
+```
