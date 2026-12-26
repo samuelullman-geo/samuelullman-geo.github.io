@@ -1,573 +1,104 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171714">
-    <title>Sam Ullman</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="liquid-glass/liquid-glass.css">
-
-    <style>
-
-        /* LOCAL FONT */
-
-        @font-face {
-            font-family: "Arial Narrow";
-            src: url("fonts/arial-narrow.woff") format("woff");
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        :root {
-            --ink: #f1eee7;
-            --link: #b6ceff;
-            --rule: rgba(241, 238, 231, 0.5);
-
-            --pointer-x: 50vw;
-            --pointer-y: 50vh;
-            --spot-radius: 155px;
-
-            --drift-x: 0px;
-            --drift-y: 0px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            min-height: 100%;
-        }
-
-        body {
-            position: relative;
-            min-height: 100vh;
-            margin: 0;
-            overflow: visible;
-            background: #171714;
-            color: var(--ink);
-            font-family: "Newsreader", Georgia, serif;
-        }
-
-        body.light-mode {
-            --ink: #171714;
-            --link: #153fbd;
-            --rule: rgba(23, 23, 20, 0.5);
-            background: #d5d1c8;
-        }
-
-        /* PHOTOGRAPHIC SURFACE */
-
-        .image-world {
-            position: fixed;
-            z-index: 0;
-            inset: -20px;
-            overflow: hidden;
-            transform:
-                translate3d(var(--drift-x), var(--drift-y), 0)
-                scale(1.025);
-            will-change: transform;
-        }
-
-        .image-base,
-        .image-reveal {
-            position: absolute;
-            inset: 0;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .image-base {
-            background-image: url("images/limestone-dark.jpg");
-        }
-
-        .image-reveal {
-            background-image: url("images/limestone-light.jpg");
-            opacity: 0;
-            pointer-events: none;
-
-            -webkit-mask-image: radial-gradient(
-                circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
-                #000 0%,
-                #000 48%,
-                rgba(0, 0, 0, 0.85) 65%,
-                rgba(0, 0, 0, 0.35) 83%,
-                transparent 100%
-            );
-
-            mask-image: radial-gradient(
-                circle var(--spot-radius) at var(--pointer-x) var(--pointer-y),
-                #000 0%,
-                #000 48%,
-                rgba(0, 0, 0, 0.85) 65%,
-                rgba(0, 0, 0, 0.35) 83%,
-                transparent 100%
-            );
-
-            transition: opacity 450ms ease;
-        }
-
-        body.has-pointer .image-reveal {
-            opacity: 1;
-        }
-
-        body.light-mode .image-base {
-            background-image: url("images/limestone-light.jpg");
-        }
-
-        body.light-mode .image-reveal {
-            background-image: url("images/limestone-dark.jpg");
-        }
-
-        /* IDENTITY */
-
-        .identity {
-            position: absolute;
-            z-index: 2;
-            top: 7%;
-            left: 5.3%;
-            color: var(--ink);
-            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
-            white-space: nowrap;
-        }
-
-        body.light-mode .identity {
-            text-shadow: 0 1px 5px rgba(255, 255, 255, 0.6);
-        }
-
-        /* NAME */
-
-        .name {
-            margin: 0;
-            font-family: "Arial Narrow", sans-serif;
-            font-size: clamp(60px, 8vw, 115px);
-            font-weight: 400;
-            line-height: 0.88;
-            letter-spacing: -0.025em;
-        }
-
-        .name .given,
-        .name .family {
-            font-style: normal;
-        }
-
-        .subtitle {
-            margin-top: 19px;
-            font-family: "Arial Narrow", sans-serif;
-            font-size: clamp(16px, 1.5vw, 20px);
-            font-style: italic;
-            font-weight: 400;
-            font-variant: small-caps;
-            line-height: 1.35;
-            letter-spacing: 0;
-        }
-
-        /* LIGHT / DARK TOGGLE */
-
-        .mode-toggle {
-            position: absolute;
-            z-index: 10;
-            top: 25px;
-            right: 28px;
-            padding: 5px 0;
-            border: 0;
-            border-bottom: 1px solid var(--rule);
-            border-radius: 0;
-            background: transparent;
-            color: var(--ink);
-            font-family: "Newsreader", Georgia, serif;
-            font-size: 15px;
-            font-style: italic;
-            cursor: pointer;
-        }
-
-        .mode-toggle:hover {
-            border-bottom-color: var(--ink);
-        }
-
-        /* TEXT-FORWARD NAVIGATION */
-
-        .navigation {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .nav-group {
-            position: absolute;
-            width: max-content;
-            max-width: 30vw;
-            pointer-events: auto;
-            color: var(--ink);
-            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
-        }
-
-        body.light-mode .nav-group {
-            text-shadow: 0 1px 5px rgba(255, 255, 255, 0.65);
-        }
-
-        .personal {
-            top: 45%;
-            left: 6.5%;
-            transform: rotate(-1.6deg);
-        }
-
-        .research {
-            top: 55%;
-            left: 43%;
-            transform: rotate(0.7deg);
-        }
-
-        .miscellaneous {
-            top: 44%;
-            left: 73.5%;
-            transform: rotate(1.5deg);
-        }
-
-        /* LIQUID GLASS HEADINGS */
-
-        .nav-heading {
-            position: relative;
-            display: table;
-
-            margin: 0 0 12px;
-            padding: 7px 13px;
-
-            font-family: "Newsreader", Georgia, serif;
-            font-size: 19px;
-            font-style: italic;
-            font-weight: 400;
-            line-height: 1.2;
-
-            border-radius: 12px;
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
-
-        /* NAVIGATION LINKS */
-
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 5px;
-        }
-
-        .nav-links a {
-            color: var(--link);
-            font-family: "Newsreader", Georgia, serif;
-            font-size: clamp(19px, 1.7vw, 24px);
-            line-height: 1.2;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-            text-decoration-color: transparent;
-            transition:
-                text-decoration-color 180ms ease,
-                transform 180ms ease;
-        }
-
-        .nav-links a:hover {
-            text-decoration-color: currentColor;
-            transform: translateX(3px);
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 700px) {
-
-            body {
-                min-height: 100vh;
-                min-height: 100svh;
-                overflow-x: hidden;
-                overflow-y: auto;
-            }
-
-            .image-world {
-                position: fixed;
-            }
-
-            .identity {
-                top: 8%;
-                left: 7%;
-                width: 86%;
-                white-space: normal;
-            }
-
-            .name {
-                font-size: clamp(65px, 18vw, 112px);
-                letter-spacing: -0.035em;
-            }
-
-            .subtitle {
-                margin-top: 15px;
-                font-size: 16px;
-            }
-
-            .mode-toggle {
-                top: 15px;
-                right: 17px;
-                font-size: 14px;
-            }
-
-            .navigation {
-                position: relative;
-                inset: auto;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 32px;
-                margin-top: 46vh;
-                padding: 0 8% 90px;
-            }
-
-            .nav-group {
-                position: relative;
-                top: auto;
-                left: auto;
-                max-width: 90%;
-                transform: none;
-            }
-
-            .nav-heading {
-                font-size: 18px;
-            }
-
-            .nav-links a {
-                font-size: 21px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
-
-            .image-world {
-                transform: none;
-            }
-        }
-
-    </style>
+    <title>Sam Ullman - Home Page</title>
 </head>
 
-<body>
+<body bgcolor="#C5D2D8" text="#000000"
+      link="#0000CC" vlink="#551A8B">
 
-    <div class="image-world" aria-hidden="true">
-        <div class="image-base"></div>
-        <div class="image-reveal"></div>
-    </div>
+<center>
 
-    <button
-        class="mode-toggle"
-        id="modeToggle"
-        type="button"
-        aria-label="Switch to light mode"
-    >
-        Light mode
-    </button>
+<table width="750" cellpadding="10" cellspacing="0"
+       border="1" bgcolor="#FFFFFF">
 
-    <header class="identity">
-        <h1 class="name">
-            <span class="given">Sam</span>
-            <span class="family">Ullman</span>
-        </h1>
+    <tr bgcolor="#8DAFBE">
+        <td colspan="2">
+            <font face="Arial" size="5" color="#173B50">
+                <b>Sam Ullman</b>
+            </font>
+            <br>
+            <font face="Arial" size="2" color="#24495B">
+                Personal Homepage
+            </font>
+        </td>
+    </tr>
 
-        <div class="subtitle">
-            Educational Associate in Geology,<br>
-            Carleton College
-        </div>
-    </header>
+    <tr>
+        <td width="520" valign="top">
 
-    <nav class="navigation" aria-label="Main navigation">
+            <font face="Times New Roman" size="4">
+                <b>Welcome!</b>
+            </font>
 
-        <section class="nav-group personal">
-            <h2 class="nav-heading"><span>Personal</span></h2>
-            <div class="nav-links">
-                <a href="aboutme.html">About Me</a>
-                <a href="cv.html">Curriculum Vitae</a>
-                <a href="index.html">Legacy Homepage</a>
-            </div>
-        </section>
+            <hr>
 
-        <section class="nav-group research">
-            <h2 class="nav-heading"><span>Research</span></h2>
-            <div class="nav-links">
-                <a href="geology.html">Projects</a>
-            </div>
-        </section>
+            <p>
+                Hello. This is the personal
+                website of Sam Ullman.
+            </p>
 
-        <section class="nav-group miscellaneous">
-            <h2 class="nav-heading"><span>Miscellaneous</span></h2>
-            <div class="nav-links">
-                <a href="aboutsite.html">About This Site</a>
-                <a href="books.html">Favorite Books</a>
-                <a href="grainsizes.html">Grain Sizes Guide</a>
-            </div>
-        </section>
+            <p>
+                This is a splash page; feel free to click any of the links to find the info you need.
+            </p>
 
-    </nav>
+            <br>
 
-    <script>
+            <font face="Arial" size="3" color="#234F68">
+                <b>CONTENTS</b>
+            </font>
 
-        /* LIGHT / DARK TOGGLE */
+            <hr>
 
-        const modeToggle = document.getElementById("modeToggle");
+            <ol>
+                <li><a href="geology.html">Selected Work</a></li>
+                <li><a href="cv.html">Curriculum Vitae</a></li>
+                <li><a href="books.html">Favorite Books</a></li>
+                <li><a href="grainsizes.html">Grain Size Guide</a></li>
+                <li><a href="creative.html">Creative</a></li>
+                <li><a href="home1.html">Experimental Homepage</a></li>
+            </ol>
 
-        modeToggle.addEventListener("click", function () {
+        </td>
 
-            const isLight = document.body.classList.toggle("light-mode");
+        <td width="200" valign="top" bgcolor="#EAF0F2">
 
-            modeToggle.textContent = isLight ? "Dark mode" : "Light mode";
+            <font face="Arial" size="2">
+                <b>INFORMATION</b>
+            </font>
 
-            modeToggle.setAttribute(
-                "aria-label",
-                isLight ? "Switch to dark mode" : "Switch to light mode"
-            );
+            <hr>
 
-            document.querySelectorAll(".nav-heading").forEach(heading => {
-                if (isLight) {
-                    heading.removeAttribute("data-lg-dark");
-                } else {
-                    heading.setAttribute("data-lg-dark", "");
-                }
-            });
+            <p>
+                <b>Currently:</b><br>
+                Educational Associate in Geology, Carleton College
+            </p>
 
-        });
+            <hr>
 
+            <font face="Arial" size="2">
+                <b>WEBSITE UPDATES</b>
+            </font>
 
-        /* CURSOR REVEAL */
+            <p>
+                December 2026<br>
+                Website established.
+            </p>
 
-        const root = document.documentElement;
-        const body = document.body;
+        </td>
+    </tr>
 
-        let targetX = window.innerWidth / 2;
-        let targetY = window.innerHeight / 2;
+    <tr bgcolor="#DCE5E9">
+        <td colspan="2" align="center">
+            <font face="Arial" size="1">
+                Last updated December 2026
+            </font>
+        </td>
+    </tr>
 
-        let currentX = targetX;
-        let currentY = targetY;
+</table>
 
-        let animationFrame = null;
-
-        const reduceMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        function animateReveal() {
-
-            const easing = reduceMotion.matches ? 1 : 0.15;
-
-            currentX += (targetX - currentX) * easing;
-            currentY += (targetY - currentY) * easing;
-
-            root.style.setProperty("--pointer-x", currentX + "px");
-            root.style.setProperty("--pointer-y", currentY + "px");
-
-            const dx = (targetX / window.innerWidth - 0.5) * -7;
-            const dy = (targetY / window.innerHeight - 0.5) * -7;
-
-            root.style.setProperty("--drift-x", dx + "px");
-            root.style.setProperty("--drift-y", dy + "px");
-
-            const distance = Math.hypot(
-                targetX - currentX,
-                targetY - currentY
-            );
-
-            if (distance > 0.5) {
-
-                animationFrame = requestAnimationFrame(animateReveal);
-
-            } else {
-
-                currentX = targetX;
-                currentY = targetY;
-
-                root.style.setProperty("--pointer-x", currentX + "px");
-                root.style.setProperty("--pointer-y", currentY + "px");
-
-                animationFrame = null;
-
-            }
-        }
-
-        function updatePointer(event) {
-
-            targetX = event.clientX;
-            targetY = event.clientY;
-
-            body.classList.add("has-pointer");
-
-            if (!animationFrame) {
-                animationFrame = requestAnimationFrame(animateReveal);
-            }
-        }
-
-        document.addEventListener("pointermove", updatePointer, {
-            passive: true
-        });
-
-        document.addEventListener("pointerdown", updatePointer, {
-            passive: true
-        });
-
-        document.addEventListener("mouseleave", function () {
-            body.classList.remove("has-pointer");
-        });
-
-        window.addEventListener("blur", function () {
-            body.classList.remove("has-pointer");
-        });
-
-        window.addEventListener("resize", function () {
-
-            targetX = Math.min(targetX, window.innerWidth);
-            targetY = Math.min(targetY, window.innerHeight);
-
-            if (!animationFrame) {
-                animationFrame = requestAnimationFrame(animateReveal);
-            }
-
-        });
-
-    </script>
-
-    <script type="module">
-
-        import { createLiquidGlass } from "./liquid-glass/liquid-glass.js";
-
-        document.querySelectorAll(".nav-heading").forEach(heading => {
-
-            heading.setAttribute("data-lg-dark", "");
-
-            createLiquidGlass(heading, {
-                radius: 12,
-                rim: 15,
-                blur: 0,
-                saturate: 3,
-                reflect: true,
-                reflectStrength: 8,
-                promote: false
-            });
-
-        });
-
-    </script>
+</center>
 
 </body>
 </html>
-```
