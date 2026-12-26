@@ -270,7 +270,7 @@ body {
 
 
 /* =========================================================
-   11. PROJECT DATES
+   11. PROJECT DATES AND CATEGORY LINES
    ========================================================= */
 
 .project-date {
@@ -284,19 +284,23 @@ body {
   font-weight: normal;
   color: #211d1b;
   white-space: nowrap;
-
-  /* GEOSCIENCE EDUCATION: CORAL UNDERLINE */
-  text-decoration: underline;
-  text-decoration-color: var(--geo-color);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
 }
 
 
-/* CERAMIC SCIENCES: TEAL UNDERLINE */
+/* CATEGORY LINES */
 
-.ceramic-date {
-  text-decoration-color: var(--clay-color);
+.project::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 13px;
+  width: 45px;
+  height: 2px;
+  background: var(--geo-color);
+}
+
+.project.clay-project::after {
+  background: var(--clay-color);
 }
 
 
@@ -427,7 +431,7 @@ body {
 
       <!-- NORTHFIELD BRICKS: CERAMIC SCIENCES -->
 
-      <div class="project">
+      <div class="project clay-project">
 
         <div class="project-content">
 
@@ -444,14 +448,14 @@ body {
 
         </div>
 
-        <div class="project-date ceramic-date">Sep 2026–Present</div>
+        <div class="project-date">Sep 2026–Present</div>
 
       </div>
 
 
       <!-- PUMICE-FLUXED CLAY: CERAMIC SCIENCES -->
 
-      <div class="project">
+      <div class="project clay-project">
 
         <div class="project-content">
 
@@ -468,7 +472,7 @@ body {
 
         </div>
 
-        <div class="project-date ceramic-date">Sep 2025–Jun 2026</div>
+        <div class="project-date">Sep 2025–Jun 2026</div>
 
       </div>
 
