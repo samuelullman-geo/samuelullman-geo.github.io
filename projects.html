@@ -270,7 +270,7 @@ body {
 
 
 /* =========================================================
-   11. PROJECT DATES AND CATEGORY LINES
+   11. PROJECT DATES
    ========================================================= */
 
 .project-date {
@@ -287,25 +287,28 @@ body {
 }
 
 
-/* CATEGORY LINES */
+/* =========================================================
+   12. COLORED CORNER DETAILS
+   ========================================================= */
 
 .project::after {
   content: "";
   position: absolute;
-  bottom: 4px;
-  left: 13px;
-  width: 45px;
-  height: 2px;
-  background: var(--geo-color);
+  right: 8px;
+  bottom: 8px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--geo-color);
+  border-bottom: 2px solid var(--geo-color);
 }
 
 .project.clay-project::after {
-  background: var(--clay-color);
+  border-color: var(--clay-color);
 }
 
 
 /* =========================================================
-   12. SMALL SCREEN SETTINGS
+   13. SMALL SCREEN SETTINGS
    ========================================================= */
 
 @media (max-width: 750px) {
@@ -353,7 +356,7 @@ body {
 <body>
 
 <!-- =======================================================
-     13. PAGE CONTENT
+     14. PAGE CONTENT
      ======================================================= -->
 
 <h1 class="heading">Research</h1>
