@@ -217,50 +217,33 @@ body {
 .project-content {
   position: absolute;
   inset: 0;
-  min-width: 0;
   padding: 13px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: block;
 }
-
-
-/* PROJECT TITLE */
 
 .project-title {
-  padding-right: 15px;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 18px;
-  font-weight: normal;
-  line-height: 1.15;
-  text-align: left;
-  color: #211d1b;
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  right: 28px;
 }
 
-
-/* PROJECT IMAGE */
-
 .project img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: block;
   width: 72%;
   height: 55%;
   object-fit: contain;
   filter: grayscale(100%);
-  align-self: center;
 }
 
-
-/* VIEW LINK */
-
 .project-view {
-  display: inline-block;
-  width: fit-content;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 15px;
-  font-weight: normal;
-  color: #0000EE;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
 }
 
 
