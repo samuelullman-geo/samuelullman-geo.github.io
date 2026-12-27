@@ -302,7 +302,7 @@ body {
 
 
 /* =========================================================
-   13. COLORED CORNER DETAILS
+   13. SIEMENS STAR TARGET DETAILS
    ========================================================= */
 
 .project::after {
@@ -310,14 +310,35 @@ body {
   position: absolute;
   right: 8px;
   bottom: 8px;
-  width: 18px;
-  height: 18px;
-  border-right: 2px solid var(--geo-color);
-  border-bottom: 2px solid var(--geo-color);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+
+  background:
+    repeating-conic-gradient(
+      var(--geo-color) 0deg 11.25deg,
+      white 11.25deg 22.5deg
+    );
+
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 0 1.5px,
+    black 1.8px
+  );
+
+  mask: radial-gradient(
+    circle,
+    transparent 0 1.5px,
+    black 1.8px
+  );
 }
 
 .project.clay-project::after {
-  border-color: var(--clay-color);
+  background:
+    repeating-conic-gradient(
+      var(--clay-color) 0deg 11.25deg,
+      white 11.25deg 22.5deg
+    );
 }
 
 
