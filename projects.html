@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,9 +211,6 @@ body {
   overflow: hidden;
 }
 
-/* Keep the original title, image and link layout independent
-   of the blurb. */
-
 .project-content {
   position: absolute;
   inset: 0;
@@ -220,12 +218,24 @@ body {
   display: block;
 }
 
+
+/* PROJECT TITLE */
+
 .project-title {
   position: absolute;
   top: 13px;
   left: 13px;
-  right: 28px;
+  right: 13px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 1.15;
+  text-align: left;
+  color: #211d1b;
 }
+
+
+/* PROJECT IMAGE */
 
 .project img {
   position: absolute;
@@ -239,10 +249,21 @@ body {
   filter: grayscale(100%);
 }
 
+
+/* VIEW LINK */
+
 .project-view {
   position: absolute;
   left: 13px;
   bottom: 13px;
+  display: inline-block;
+  width: fit-content;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  font-weight: normal;
+  color: #0000EE;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 
@@ -253,8 +274,8 @@ body {
 .project-blurb {
   position: absolute;
   left: 13px;
+  right: 13px;
   bottom: 38px;
-  width: calc(100% - 48px);
   font-family: "Times New Roman", Times, serif;
   font-size: 14px;
   font-weight: normal;
@@ -331,6 +352,9 @@ body {
   }
 
   .project-title {
+    top: 9px;
+    left: 9px;
+    right: 9px;
     font-size: 16px;
   }
 
@@ -341,13 +365,15 @@ body {
   }
 
   .project-view {
+    left: 9px;
+    bottom: 9px;
     font-size: 14px;
   }
 
   .project-blurb {
     left: 9px;
+    right: 9px;
     bottom: 34px;
-    width: calc(100% - 38px);
     font-size: 13px;
   }
 }
@@ -496,3 +522,4 @@ body {
 
 </body>
 </html>
+```
