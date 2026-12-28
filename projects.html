@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +24,7 @@
 }
 
 body {
-  : 0;
+  margin: 0;
   padding: 16px var(--page-inset);
   background: white;
   color: #211d1b;
@@ -69,7 +70,7 @@ body {
   width: 100%;
   height: 1px;
   background: #211d1b;
-  -bottom: 15px;
+  margin-bottom: 15px;
 }
 
 .categories {
@@ -122,8 +123,8 @@ body {
 
 .intro {
   width: 100%;
-  -top: 330px;
-  -left: 0;
+  margin-top: 330px;
+  margin-left: 0;
   font-family: "Times New Roman", Times, serif;
   font-size: 17px;
   font-weight: normal;
@@ -233,6 +234,7 @@ body {
   color: #211d1b;
 }
 
+
 /* PROJECT IMAGE */
 
 .project img {
@@ -246,6 +248,7 @@ body {
   object-fit: contain;
   filter: grayscale(100%);
 }
+
 
 /* VIEW LINK */
 
@@ -300,6 +303,13 @@ body {
   white-space: nowrap;
 }
 
+
+/* =========================================================
+   13. SIEMENS STAR TARGET DETAILS
+   ========================================================= */
+
+/* Teal ceramic-sciences wheel on first project */
+
 .project:first-child::before {
   content: "";
   position: absolute;
@@ -308,25 +318,29 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+
   background: repeating-conic-gradient(
     var(--clay-color) 0deg 5deg,
     transparent 5deg 10deg
   );
+
   -webkit-mask: radial-gradient(
     circle,
     transparent 0 1.5px,
     black 1.8px
   );
+
   mask: radial-gradient(
     circle,
     transparent 0 1.5px,
     black 1.8px
   );
+
   transform: translateX(-34px);
 }
-/* =========================================================
-   13. SIEMENS STAR TARGET DETAILS
-   ========================================================= */
+
+
+/* Geoscience wheel */
 
 .project::after {
   content: "";
@@ -337,10 +351,10 @@ body {
   height: 28px;
   border-radius: 50%;
 
-   background: repeating-conic-gradient(
-     var(--geo-color) 0deg 5deg,
-     transparent 5deg 10deg
-   );
+  background: repeating-conic-gradient(
+    var(--geo-color) 0deg 5deg,
+    transparent 5deg 10deg
+  );
 
   -webkit-mask: radial-gradient(
     circle,
@@ -354,6 +368,9 @@ body {
     black 1.8px
   );
 }
+
+
+/* Ceramic-sciences wheels */
 
 .project.clay-project::after {
   background: repeating-conic-gradient(
@@ -412,6 +429,7 @@ body {
   .project-blurb {
     left: 9px;
     right: 9px;
+    top: 67px;
     bottom: 34px;
     font-size: 13px;
   }
@@ -492,9 +510,9 @@ body {
         <div class="project-date">Aug–Oct 2026</div>
 
         <div class="project-blurb">
-          I developed a curricular module for Professor Chloé Fandel's Geology and 
-           Art course at Carleton, exploring geology through ceramic geochemistry 
-           and local clay history.
+          I developed a curricular module for Professor Chloé Fandel's Geology and
+          Art course at Carleton, exploring geology through ceramic geochemistry
+          and local clay history.
         </div>
 
       </div>
@@ -522,9 +540,9 @@ body {
         <div class="project-date">Sep 2026–Present</div>
 
         <div class="project-blurb">
-          Northfield, Minnesota has a curious history of clay extraction. 
-           I am investigating its bricks through archival research, geochemical 
-           analyses, and a moment of fieldwork.
+          Northfield, Minnesota has a curious history of clay extraction.
+          I am investigating its bricks through archival research, geochemical
+          analyses, and a moment of fieldwork.
         </div>
 
       </div>
@@ -552,9 +570,9 @@ body {
         <div class="project-date">Sep 2025–Jun 2026</div>
 
         <div class="project-blurb">
-          Can pumice help address shortages of domestic alkali ceramic fluxes? 
-           I investigate its potential to promote melt formation at midrange 
-           temperatures.
+          Can pumice help address shortages of domestic alkali ceramic fluxes?
+          I investigate its potential to promote melt formation at midrange
+          temperatures.
         </div>
 
       </div>
